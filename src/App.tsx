@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/sidebar"
 import { ThemeProvider } from "@/components/theaming/theme-provider.tsx"
 import {ModeToggle} from "@/components/theaming/mode-toggle.tsx";
+import MapView from "@/components/map-view.tsx"
 
 export default function Page() {
     return (
@@ -42,13 +43,8 @@ export default function Page() {
                         </div>
                         <ModeToggle />
                     </header>
-                    <div className="flex flex-1 flex-col gap-4 p-4">
-                        {Array.from({ length: 24 }).map((_, index) => (
-                            <div
-                                key={index}
-                                className="bg-muted/50 aspect-video h-12 w-full rounded-lg"
-                            />
-                        ))}
+                    <div className="flex items-center justify-center w-full h-full">
+                        <MapView />
                     </div>
                 </SidebarInset>
             </SidebarProvider>
