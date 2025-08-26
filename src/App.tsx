@@ -1,25 +1,57 @@
-import { useState } from 'react'
-import './App.css'
+import { AppSidebar } from "@/components/app-sidebar"
+import {
+    Breadcrumb,
+    BreadcrumbItem,
+    BreadcrumbLink,
+    BreadcrumbList,
+    BreadcrumbPage,
+    BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb"
+import { Separator } from "@/components/ui/separator"
+import {
+    SidebarInset,
+    SidebarProvider,
+    SidebarTrigger,
+} from "@/components/ui/sidebar"
+import { ThemeProvider } from "@/components/theaming/theme-provider.tsx"
+import {ModeToggle} from "@/components/theaming/mode-toggle.tsx";
 
-function App() {
-  const [count, setCount] = useState(0)
-
-  return (
-    <>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+export default function Page() {
+    return (
+        <ThemeProvider defaultTheme="dark" storageKey="digipin-theme">
+            <SidebarProvider>
+                <AppSidebar />
+                <SidebarInset>
+                    <header className="bg-background sticky top-0 flex justify-between h-16 shrink-0 items-center gap-2 border-b px-4">
+                        <div className="flex items-center">
+                            <SidebarTrigger className="-ml-1" />
+                            <Separator orientation="vertical" className="mr-2 h-4" />
+                            <Breadcrumb>
+                                <BreadcrumbList>
+                                    <BreadcrumbItem className="hidden md:block">
+                                        <BreadcrumbLink href="#">
+                                            Building Your Application
+                                        </BreadcrumbLink>
+                                    </BreadcrumbItem>
+                                    <BreadcrumbSeparator className="hidden md:block" />
+                                    <BreadcrumbItem>
+                                        <BreadcrumbPage>Data Fetching</BreadcrumbPage>
+                                    </BreadcrumbItem>
+                                </BreadcrumbList>
+                            </Breadcrumb>
+                        </div>
+                        <ModeToggle />
+                    </header>
+                    <div className="flex flex-1 flex-col gap-4 p-4">
+                        {Array.from({ length: 24 }).map((_, index) => (
+                            <div
+                                key={index}
+                                className="bg-muted/50 aspect-video h-12 w-full rounded-lg"
+                            />
+                        ))}
+                    </div>
+                </SidebarInset>
+            </SidebarProvider>
+        </ThemeProvider>
+    )
 }
-
-export default App
