@@ -7,7 +7,7 @@ import {
     DropdownMenuItem,
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu.tsx"
-import { useTheme } from "@/components/theaming/theme-provider.tsx"
+import { useTheme } from "@/lib/context-providers/theme-provider.tsx"
 
 export function ModeToggle() {
     const { theme, setTheme } = useTheme()

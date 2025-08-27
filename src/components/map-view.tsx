@@ -2,8 +2,8 @@ import React from 'react'
 import {GoogleMap, Marker, useJsApiLoader} from '@react-google-maps/api'
 import {darkMapStyle} from "@/assets/dark-map-style.ts";
 import DIGIPIN from "@/lib/digipin.ts";
-import {useTheme} from "@/components/theaming/theme-provider.tsx";
-import { useDigipinStorage } from "@/components/storage/digipin-storage-provider.tsx";
+import {useTheme} from "@/lib/context-providers/theme-provider.tsx";
+import { useDigipinStorage } from "@/lib/context-providers/digipin-storage-provider.tsx";
 
 const containerStyle = {
     width: '100%',
@@ -15,7 +15,7 @@ const center = {
     lng: 77.229519,
 }
 
-function MyComponent() {
+function MapView() {
     const { add } = useDigipinStorage();
     const apiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY as string | undefined
 
@@ -76,4 +76,4 @@ function MyComponent() {
     )
 }
 
-export default React.memo(MyComponent)
+export default React.memo(MapView)

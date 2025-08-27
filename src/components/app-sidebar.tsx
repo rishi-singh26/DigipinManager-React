@@ -16,9 +16,9 @@ import {
     SidebarHeader,
     SidebarRail,
 } from "@/components/ui/sidebar"
-import {useDigipinStorage} from "@/components/storage/digipin-storage-provider.tsx"
-import {cn} from "@/lib/utils.ts";
-import {DateUtils} from "@/lib/date-util.ts";
+import {useDigipinStorage} from "@/lib/context-providers/digipin-storage-provider.tsx"
+import {cn} from "@/lib/utils/utils.ts";
+import {DateUtils} from "@/lib/utils/date-util.ts";
 
 // This is sample data for versions only.
 const data = {
