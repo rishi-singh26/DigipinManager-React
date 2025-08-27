@@ -1,16 +1,19 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import {StrictMode} from 'react'
+import {createRoot} from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
-import { ThemeProvider } from '@/lib/context-providers/theme-provider.tsx'
-import { DigipinStorageProvider } from '@/lib/context-providers/digipin-storage-provider.tsx'
+import {ThemeProvider} from '@/lib/context-providers/theme-provider.tsx'
+import {DigipinStorageProvider} from '@/lib/context-providers/digipin-storage-provider.tsx'
+import {StateProvider} from "@/lib/context-providers/state-provider.tsx";
 
 createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <ThemeProvider defaultTheme="dark" storageKey="digipin-theme">
-      <DigipinStorageProvider>
-        <App />
-      </DigipinStorageProvider>
-    </ThemeProvider>
-  </StrictMode>,
+    <StrictMode>
+        <StateProvider>
+            <ThemeProvider>
+                <DigipinStorageProvider>
+                    <App/>
+                </DigipinStorageProvider>
+            </ThemeProvider>
+        </StateProvider>
+    </StrictMode>,
 )

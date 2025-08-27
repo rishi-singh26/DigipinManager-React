@@ -1,4 +1,4 @@
-import { Check, Moon, Sun } from "lucide-react"
+import { Check, Moon, Sun, SunMoon } from "lucide-react"
 
 import { Button } from "@/components/ui/button.tsx"
 import {
@@ -23,13 +23,13 @@ export function ModeToggle() {
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
                 <DropdownMenuItem onClick={() => setTheme("light")}>
-                    Light {theme === "light" && <Check className="ml-auto" />}
+                    <Sun /> Light {theme === "light" && <Check className="ml-auto" />}
                 </DropdownMenuItem>
                 <DropdownMenuItem onClick={() => setTheme("dark")}>
-                    Dark {theme === "dark" && <Check className="ml-auto" />}
+                    <Moon/> Dark {theme === "dark" && <Check className="ml-auto" />}
                 </DropdownMenuItem>
                 <DropdownMenuItem onClick={() => setTheme("system")}>
-                    System {theme === "system" && <Check className="ml-auto" />}
+                    <SunMoon/> System {theme === "system" && <Check className="ml-auto" />}
                 </DropdownMenuItem>
             </DropdownMenuContent>
         </DropdownMenu>

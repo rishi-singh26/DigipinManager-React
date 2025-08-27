@@ -1,5 +1,5 @@
 import * as React from "react";
-import { createContext, useContext, useEffect, useState } from "react"
+import { createContext, useContext, useEffect, useMemo, useState } from "react"
 
 type Theme = "dark" | "light" | "system"
 
@@ -65,18 +65,18 @@ export function ThemeProvider({
         root.classList.add(theme)
     }, [theme, systemDark])
 
-    const value: ThemeProviderState = {
+    const value = useMemo<ThemeProviderState>(() => ({
         theme,
         isDark: theme === "dark" || (theme === "system" && systemDark),
         setTheme: (theme: Theme) => {
             localStorage.setItem(storageKey, theme)
             setTheme(theme)
         },
-    }
+    }), [theme, systemDark, storageKey]);
 
     return (
         <ThemeProviderContext.Provider {...props} value={value}>
-        {children}
+            {children}
         </ThemeProviderContext.Provider>
     )
 }
