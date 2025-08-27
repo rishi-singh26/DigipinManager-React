@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/sidebar"
 import {ModeToggle} from "@/components/theaming/mode-toggle.tsx";
 import MapView from "@/components/map-view.tsx"
+import StorageNoticeDialog from "@/components/storage/storage-notice-dialog";
 
 export default function Page() {
     return (
@@ -39,7 +40,10 @@ export default function Page() {
                             </BreadcrumbList>
                         </Breadcrumb>
                     </div>
-                    <ModeToggle />
+                    <div className="flex items-center gap-2">
+                        <StorageNoticeDialog />
+                        <ModeToggle />
+                    </div>
                 </header>
                 <div className="flex items-center justify-center w-full h-full">
                     <MapView />
