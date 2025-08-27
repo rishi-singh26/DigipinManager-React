@@ -18,7 +18,7 @@ const DIGIPIN_GRID = [
     ['L', 'M', 'P', 'T'],
 ] as const;
 
-type GridChar = typeof DIGIPIN_GRID[number][number];
+// type GridChar = typeof DIGIPIN_GRID[number][number];
 
 // Create a lookup map for faster character-to-position lookups
 const CHAR_POSITION_MAP = new Map<string, [number, number]>();

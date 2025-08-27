@@ -22,7 +22,7 @@ function MyComponent() {
     const [map, setMap] = React.useState<google.maps.Map | null>(null)
     const [clickedCoords, setClickedCoords] = React.useState<google.maps.LatLng | null>(null)
     const [clickedLocDIGIPIN, setClickedLocDIGIPIN] = React.useState<string>("")
-    const { theme } = useTheme()
+    const { isDark } = useTheme()
 
     const onLoad = React.useCallback(function callback(map: google.maps.Map) {
         const bounds = new window.google.maps.LatLngBounds(center)
@@ -57,12 +57,9 @@ function MyComponent() {
             onLoad={onLoad}
             onUnmount={onUnmount}
             options={{
-                styles: theme === "dark" ? darkMapStyle : null
+                styles: isDark ? darkMapStyle : null
             }}
             onClick={handleMapClick}
-            onDblClick={() => {
-                console.log('DB clicked')
-            }}
         >
             {clickedCoords && <Marker position={clickedCoords} />}
         </GoogleMap>

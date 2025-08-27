@@ -33,18 +33,6 @@ const data = {
           title: "Routing",
           url: "#",
         },
-        {
-          title: "Rendering",
-          url: "#",
-        },
-        {
-          title: "Caching",
-          url: "#",
-        },
-        {
-          title: "Styling",
-          url: "#",
-        },
       ],
     },
     {
@@ -53,10 +41,6 @@ const data = {
       items: [
         {
           title: "Accessibility",
-          url: "#",
-        },
-        {
-          title: "Fast Refresh",
           url: "#",
         },
       ],
@@ -98,7 +82,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                   <SidebarMenu>
                     {item.items.map((item) => (
                       <SidebarMenuItem key={item.title}>
-                        <SidebarMenuButton asChild isActive={item.isActive}>
+                        <SidebarMenuButton asChild isActive={true}>
                           <a href={item.url}>{item.title}</a>
                         </SidebarMenuButton>
                       </SidebarMenuItem>
