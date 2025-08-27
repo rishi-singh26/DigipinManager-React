@@ -79,7 +79,7 @@ export interface DigipinStorageContextValue {
   digipins: DigipinRecord[];
   loading: boolean;
   error: string | null;
-  add: (pin: Omit<DigipinRecord, "createdAt" | "updatedAt">) => Promise<void>;
+  add: (pin: Omit<DigipinRecord, "createdAt" | "updatedAt" | "deleted" | "favourite">) => Promise<void>;
   upsert: (pin: DigipinRecord) => Promise<void>;
   update: (id: string, updates: Partial<Omit<DigipinRecord, "id" | "createdAt">>) => Promise<void>;
   removeHard: (id: string) => Promise<void>;
@@ -132,9 +132,9 @@ export function DigipinStorageProvider({ children }: DigipinStorageProviderProps
     refresh();
   }, [refresh]);
 
-  const add = useCallback(async (pin: Omit<DigipinRecord, "createdAt" | "updatedAt">) => {
+  const add = useCallback(async (pin: Omit<DigipinRecord, "createdAt" | "updatedAt" | "deleted" | "favourite">) => {
     const now = new Date().toISOString();
-    const record: DigipinRecord = { ...pin, createdAt: now, updatedAt: now };
+    const record: DigipinRecord = { ...pin, createdAt: now, updatedAt: now, deleted: false, favourite: false };
     await putDigipin(record);
     setDigipins(prev => {
       const next = [record, ...prev.filter(p => p.id !== record.id)];

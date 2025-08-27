@@ -64,7 +64,7 @@ export default function StorageNoticeDialog() {
               <li>If you clear your browser data, your saved Digipins will be deleted.</li>
               <li>The browser or operating system may automatically delete site data if the device is low on storage.</li>
             </ul>
-            To keep your data safe, we recommend taking a backup regularly using the Export feature.
+            To avoid data loss, we recommend taking a backup regularly using the Export feature.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
