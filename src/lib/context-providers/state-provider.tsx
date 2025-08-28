@@ -89,7 +89,7 @@ export const useAppState = () => {
     const context = useContext(StateProviderContext)
 
     if (context === undefined)
-        throw new Error("useTheme must be used within a ThemeProvider")
+        throw new Error("useAppState must be used within a ThemeProvider")
 
     return context
 }

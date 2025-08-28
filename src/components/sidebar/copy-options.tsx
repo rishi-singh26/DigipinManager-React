@@ -21,13 +21,13 @@ function CopyOptions({digipin, address, latitude, longitude}: CopyOptionProps) {
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
                 <DropdownMenuItem onClick={() => copyTextToClipboard(`${latitude}, ${longitude}`)}>
-                    Copy Coordinates
+                    <Copy color="#0d75fc" /> Copy Coordinates
                 </DropdownMenuItem>
                 <DropdownMenuItem onClick={() => copyTextToClipboard(address)}>
-                    Copy Address
+                    <Copy color="#0d75fc" /> Copy Address
                 </DropdownMenuItem>
                 <DropdownMenuItem onClick={() => copyTextToClipboard(digipin)}>
-                    Copy DIGIPIN
+                    <Copy color="#0d75fc" /> Copy DIGIPIN
                 </DropdownMenuItem>
                 <Separator orientation="horizontal" className="mr-2 h-4" />
                 <DropdownMenuItem onClick={() => {
@@ -36,7 +36,7 @@ Address: ${address}
 Coordinate: ${latitude}, ${longitude}`
                     )
                 }}>
-                    Copy All Three
+                    <Copy color="#ff9900" /> Copy All Three
                 </DropdownMenuItem>
             </DropdownMenuContent>
         </DropdownMenu>

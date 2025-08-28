@@ -32,6 +32,7 @@ export function AppSidebar({...props}: React.ComponentProps<typeof Sidebar>) {
                         <CurrentDigipin />
                     </SidebarGroupContent>
                 </SidebarGroup>
+                <p className="text-sm text-muted-foreground self-start ps-4">PINNED ITEMS</p>
             </SidebarHeader>
             <SidebarContent className="gap-0">
                 <SavedDigipinsList />
