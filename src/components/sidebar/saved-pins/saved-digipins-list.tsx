@@ -7,7 +7,9 @@ import SavedPinDetail from "@/components/sidebar/saved-pins/saved-pin-detail.tsx
 import SavedPinHeader from "@/components/sidebar/saved-pins/saved-pin-header.tsx";
 
 function SavedDigipinsList() {
-    const {digipins, loading, error} = useDigipinStorage();
+    const {digipins, favouriteDigipins, showOnlyFavourites, loading, error} = useDigipinStorage();
+
+    const digipinsToBeShown = showOnlyFavourites ? favouriteDigipins : [...favouriteDigipins, ...digipins];
 
     return (
         <>
@@ -23,7 +25,7 @@ function SavedDigipinsList() {
                     map to add
                     one.</div>
             )}
-            {!loading && !error && digipins.map((pin) => (
+            {!loading && !error && digipinsToBeShown.map((pin) => (
                 <Collapsible
                     key={pin.id}
                     title={pin.id}

@@ -5,19 +5,20 @@ import {
     DropdownMenuTrigger
 } from "@/components/ui/dropdown-menu.tsx";
 import {Button} from "@/components/ui/button.tsx";
-import {Ellipsis, Trash2, Star, Map} from "lucide-react";
+import {Ellipsis, Trash2, Star, Map, StarOff} from "lucide-react";
 import {Separator} from "@/components/ui/separator.tsx";
 import {useDigipinStorage} from "@/lib/context-providers/digipin-storage-provider.tsx";
 import ConfirmationDialog from "@/components/overlay/confirmation-dialog.tsx";
 import {useOverlay} from "@/lib/context-providers/overlay-provider.tsx";
 
 type MoreOptionProps = {
-    pin: string,
     latitude: number | null,
     longitude: number | null,
-    showSavedPinActions?: boolean,
+    pin?: string | null,
+    favourite?: boolean | null,
+    showSavedPinActions?: boolean | null,
 }
-function MoreOptions({pin, latitude, longitude, showSavedPinActions}: MoreOptionProps) {
+function MoreOptions({pin, latitude, longitude, favourite, showSavedPinActions}: MoreOptionProps) {
     const {toggleFavourite, removeHard} = useDigipinStorage();
     const {setDeleteConfirmation} = useOverlay();
     const openInGoogleMaps = () => {
@@ -64,7 +65,8 @@ function MoreOptions({pin, latitude, longitude, showSavedPinActions}: MoreOption
                     {showSavedPinActions && <>
                         <Separator orientation="horizontal" className="mr-2 h-4" />
                         <DropdownMenuItem onClick={toggleFavouritePin}>
-                            <Star color="#ff9900" /> Mark As Favourite
+                            {!favourite && <><Star color="#ff9900"/> Mark as Favourite</>}
+                            {favourite && <><StarOff color="#ff9900"/> Remove from Favourites</>}
                         </DropdownMenuItem>
                         <Separator orientation="horizontal" className="mr-2 h-4" />
                         <DropdownMenuItem variant="destructive" onClick={confirmDelete}>

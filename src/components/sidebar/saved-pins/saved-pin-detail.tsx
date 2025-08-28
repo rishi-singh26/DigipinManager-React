@@ -34,10 +34,12 @@ function SavedPinDetail({pin}: { pin: DigipinRecord }) {
                              longitude={pin.longitude}/>
                 <Button variant="outline" size="sm"><Volume2 color="#0d75fc"/></Button>
                 <QRDialog pin={pin.id}>
-                    <QrCode color="#0d75fc" />
+                    <QrCode color="#0d75fc"/>
                 </QRDialog>
-                <Button variant="outline" size="sm" onClick={navigateToLocation}><CornerUpRight color="#0d75fc"/></Button>
-                <MoreOptions pin={pin.id} latitude={pin.latitude} longitude={pin.longitude} showSavedPinActions={true}/>
+                <Button variant="outline" size="sm" onClick={navigateToLocation}><CornerUpRight
+                    color="#0d75fc"/></Button>
+                <MoreOptions pin={pin.id} latitude={pin.latitude} longitude={pin.longitude} showSavedPinActions={true}
+                             favourite={pin.favourite}/>
             </div>
         </div>
     )
