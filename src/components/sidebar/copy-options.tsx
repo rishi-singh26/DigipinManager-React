@@ -12,7 +12,7 @@ import {Separator} from "@/components/ui/separator.tsx";
 type CopyOptionProps = {
     digipin: string, address: string, latitude: number | null, longitude: number | null,
 }
-function CopyOption({digipin, address, latitude, longitude}: CopyOptionProps) {
+function CopyOptions({digipin, address, latitude, longitude}: CopyOptionProps) {
     const { copyTextToClipboard } = useClipboard()
     return (
         <DropdownMenu>
@@ -43,4 +43,4 @@ Coordinate: ${latitude}, ${longitude}`
     )
 }
 
-export default CopyOption;
+export default CopyOptions;

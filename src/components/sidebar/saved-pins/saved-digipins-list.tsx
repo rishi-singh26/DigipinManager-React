@@ -29,7 +29,7 @@ function SavedDigipinsList() {
                     title={pin.id}
                     className="group/collapsible"
                 >
-                    <SidebarGroup className="py-1 px-4">
+                    <SidebarGroup className="py-1">
                         <CollapsibleTrigger
                             className={cn(
                                 "flex justify-between items-center w-full py-2 ps-3 pe-1",

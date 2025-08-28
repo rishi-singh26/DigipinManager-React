@@ -3,8 +3,9 @@ import {useAppState} from "@/lib/context-providers/state-provider.tsx";
 import {Button} from "@/components/ui/button.tsx";
 import {Volume2, QrCode, Pin} from "lucide-react";
 import {useDigipinStorage} from "@/lib/context-providers/digipin-storage-provider.tsx";
-import CopyOption from "@/components/sidebar/copy-options.tsx";
+import CopyOptions from "@/components/sidebar/copy-options.tsx";
 import MoreOptions from "@/components/sidebar/more-options.tsx";
+import QRDialog from "@/components/qr/qr-dialog.tsx";
 
 function  CurrentDigipin() {
     const {digipin, address, latitude, longitude} = useAppState();
@@ -38,9 +39,11 @@ function  CurrentDigipin() {
             </div>
             <Separator orientation="horizontal" className="mr-2 h-4" />
             <div className="flex justify-around py-1">
-                <CopyOption digipin={digipin} address={address} latitude={latitude} longitude={longitude} />
+                <CopyOptions digipin={digipin} address={address} latitude={latitude} longitude={longitude} />
                 <Button variant="outline" size="sm"><Volume2 color="#0d75fc" /></Button>
-                <Button variant="outline" size="sm"><QrCode color="#0d75fc" /></Button>
+                <QRDialog pin={digipin}>
+                    <QrCode color="#0d75fc" />
+                </QRDialog>
                 <Button variant="outline" size="sm" onClick={handleAddDigipin}><Pin color="#0d75fc" /></Button>
                 <MoreOptions latitude={latitude} longitude={longitude} />
             </div>
