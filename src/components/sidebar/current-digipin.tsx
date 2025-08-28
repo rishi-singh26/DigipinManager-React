@@ -1,7 +1,7 @@
 import {Separator} from "@/components/ui/separator.tsx";
 import {useAppState} from "@/lib/context-providers/state-provider.tsx";
 import {Button} from "@/components/ui/button.tsx";
-import {Volume2, QrCode, Pin} from "lucide-react";
+import {QrCode, Pin} from "lucide-react";
 import {useDigipinStorage} from "@/lib/context-providers/digipin-storage-provider.tsx";
 import CopyOptions from "@/components/sidebar/copy-options.tsx";
 import MoreOptions from "@/components/sidebar/more-options.tsx";
@@ -40,7 +40,7 @@ function  CurrentDigipin() {
             <Separator orientation="horizontal" className="mr-2 h-4" />
             <div className="flex justify-around py-1">
                 <CopyOptions digipin={digipin} address={address} latitude={latitude} longitude={longitude} />
-                <Button variant="outline" size="sm"><Volume2 color="#0d75fc" /></Button>
+                {/*<Button variant="outline" size="sm"><Volume2 color="#0d75fc" /></Button>*/}
                 <QRDialog pin={digipin}>
                     <QrCode color="#0d75fc" />
                 </QRDialog>

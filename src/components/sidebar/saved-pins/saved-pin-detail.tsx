@@ -1,14 +1,18 @@
-import type {DigipinRecord} from "@/lib/context-providers/digipin-storage-provider.tsx";
+import {type DigipinRecord, useDigipinStorage} from "@/lib/context-providers/digipin-storage-provider.tsx";
 import {Separator} from "@/components/ui/separator.tsx";
 import CopyOptions from "@/components/sidebar/copy-options.tsx";
 import {Button} from "@/components/ui/button.tsx";
-import {CornerUpRight, QrCode, Volume2} from "lucide-react";
+import {CornerUpRight, QrCode, Star, StarOff, Trash2} from "lucide-react";
 import MoreOptions from "@/components/sidebar/more-options.tsx";
 import {useAppState} from "@/lib/context-providers/state-provider.tsx";
 import QRDialog from "@/components/qr/qr-dialog.tsx";
+import ConfirmationDialog from "@/components/overlay/confirmation-dialog.tsx";
+import {useOverlay} from "@/lib/context-providers/overlay-provider.tsx";
 
 function SavedPinDetail({pin}: { pin: DigipinRecord }) {
-    const {map} = useAppState()
+    const {map} = useAppState();
+    const {toggleFavourite, removeHard} = useDigipinStorage();
+    const {setDeleteConfirmation} = useOverlay();
 
     const navigateToLocation = (): void => {
         map?.moveCamera({
@@ -19,9 +23,21 @@ function SavedPinDetail({pin}: { pin: DigipinRecord }) {
             zoom: 19
         })
     }
+
+    const toggleFavouritePin = async () => {
+        await toggleFavourite(pin.id);
+    }
+
+    const deletePin = async () => {
+        await removeHard(pin.id);
+    }
+
+    const confirmDelete = async () => {
+        setDeleteConfirmation(true);
+    }
+
     return (
         <div className="px-3 py-2 text-sm space-y-1">
-            <Separator orientation="horizontal" className="mr-2 h-4"/>
             <div className="py-1">
                 <span className="text-muted-foreground">Coordinates: </span>
                 <span>
@@ -32,15 +48,25 @@ function SavedPinDetail({pin}: { pin: DigipinRecord }) {
             <div className="flex justify-around py-1">
                 <CopyOptions digipin={pin.id} address={pin.address} latitude={pin.latitude}
                              longitude={pin.longitude}/>
-                <Button variant="outline" size="sm"><Volume2 color="#0d75fc"/></Button>
                 <QRDialog pin={pin.id}>
                     <QrCode color="#0d75fc"/>
                 </QRDialog>
                 <Button variant="outline" size="sm" onClick={navigateToLocation}><CornerUpRight
                     color="#0d75fc"/></Button>
-                <MoreOptions pin={pin.id} latitude={pin.latitude} longitude={pin.longitude} showSavedPinActions={true}
-                             favourite={pin.favourite}/>
+                <Button variant={"outline"} size="sm" onClick={toggleFavouritePin}>
+                    {!pin.favourite && <Star color="#0d75fc"/>}
+                    {pin.favourite && <StarOff color="#0d75fc"/>}
+                </Button>
+                <MoreOptions latitude={pin.latitude} longitude={pin.longitude}/>
+                <Button variant="outline" size="sm" onClick={confirmDelete}>
+                    <Trash2 color="#ff5500" />
+                </Button>
             </div>
+            <ConfirmationDialog
+                title="Delete Digipin"
+                description="Are you sure you want to delete this digipin?"
+                onConfirm={deletePin}
+            />
         </div>
     )
 }

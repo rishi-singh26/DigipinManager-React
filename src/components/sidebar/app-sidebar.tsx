@@ -38,7 +38,7 @@ export function AppSidebar({...props}: React.ComponentProps<typeof Sidebar>) {
                 <SearchForm/>
                 <SidebarGroup className="flex justify-between items-center w-full px-2 py-1">
                     <SidebarGroupContent
-                        className="bg-sidebar-accent rounded-md text-sidebar-accent-foreground text-md">
+                        className="bg-sidebar-accent rounded-md ring ring-sidebar-border text-sidebar-accent-foreground text-md">
                         <CurrentDigipin/>
                     </SidebarGroupContent>
                 </SidebarGroup>

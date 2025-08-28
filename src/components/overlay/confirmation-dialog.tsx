@@ -1,7 +1,6 @@
 import {useCallback} from "react";
 import {
     AlertDialog,
-    AlertDialogAction,
     AlertDialogCancel,
     AlertDialogContent,
     AlertDialogDescription,
@@ -10,6 +9,7 @@ import {
     AlertDialogTitle,
 } from "@/components/ui/alert-dialog.tsx";
 import {useOverlay} from "@/lib/context-providers/overlay-provider.tsx";
+import {Button} from "@/components/ui/button.tsx";
 
 type ConfirmationDialogProps = {
     title: string,
@@ -37,6 +37,11 @@ export default function ConfirmationDialog({
         setDeleteConfirmation(next);
     }, [setDeleteConfirmation]);
 
+    const handleConfirmation = () => {
+        onConfirm();
+        setDeleteConfirmation(false);
+    }
+
     return (
         <AlertDialog open={deleteConfirmation} onOpenChange={handleOpenChange}>
             <AlertDialogContent>
@@ -48,7 +53,7 @@ export default function ConfirmationDialog({
                 </AlertDialogHeader>
                 <AlertDialogFooter>
                     <AlertDialogCancel>{cancelText}</AlertDialogCancel>
-                    <AlertDialogAction onClick={onConfirm}>{confirmText}</AlertDialogAction>
+                    <Button variant={"destructive"} onClick={handleConfirmation}>{confirmText}</Button>
                 </AlertDialogFooter>
             </AlertDialogContent>
         </AlertDialog>

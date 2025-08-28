@@ -10,7 +10,6 @@ import {
 } from "@/components/ui/alert-dialog";
 import {Button} from "@/components/ui/button";
 import QRCode from "react-qr-code";
-import { Check, Copy } from "lucide-react";
 import {cn} from "@/lib/utils/utils.ts";
 
 type QRDialogProps = {
@@ -64,13 +63,13 @@ export default function QRDialog({children, pin}: QRDialogProps) {
             width = 256;
             height = 256;
         }
-        return { width, height };
+        return {width, height};
     };
 
     const svgToPngBlob = useCallback((svg: SVGSVGElement, scale = 2, background = '#ffffff'): Promise<Blob> => {
         return new Promise((resolve, reject) => {
             try {
-                const { width, height } = getSvgDimensions(svg);
+                const {width, height} = getSvgDimensions(svg);
                 const source = serializeSvg(svg);
                 const svgDataUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(source)}`;
 
@@ -105,14 +104,14 @@ export default function QRDialog({children, pin}: QRDialogProps) {
         });
     }, []);
 
-    const blobToDataURL = (blob: Blob): Promise<string> => {
-        return new Promise((resolve, reject) => {
-            const reader = new FileReader();
-            reader.onloadend = () => resolve(typeof reader.result === 'string' ? reader.result : '');
-            reader.onerror = reject;
-            reader.readAsDataURL(blob);
-        });
-    };
+    // const blobToDataURL = (blob: Blob): Promise<string> => {
+    //     return new Promise((resolve, reject) => {
+    //         const reader = new FileReader();
+    //         reader.onloadend = () => resolve(typeof reader.result === 'string' ? reader.result : '');
+    //         reader.onerror = reject;
+    //         reader.readAsDataURL(blob);
+    //     });
+    // };
 
     const handleSave = useCallback(async (format: SaveFormat) => {
         try {
@@ -121,7 +120,7 @@ export default function QRDialog({children, pin}: QRDialogProps) {
 
             if (format === 'svg') {
                 const source = serializeSvg(clonedSvg);
-                const blob = new Blob([source], { type: 'image/svg+xml;charset=utf-8' });
+                const blob = new Blob([source], {type: 'image/svg+xml;charset=utf-8'});
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement('a');
                 a.href = url;
@@ -151,39 +150,39 @@ export default function QRDialog({children, pin}: QRDialogProps) {
         }
     }, [getClonedSvg, svgToPngBlob, pin]);
 
-    const [copied, setCopied] = useState(false);
-
-    const handleCopy = useCallback(() => {
-        (async () => {
-            try {
-                const clonedSvg = getClonedSvg();
-                if (!clonedSvg) return;
-
-                const blob = await svgToPngBlob(clonedSvg, 2, '#ffffff');
-
-                if (
-                    navigator.clipboard &&
-                    'write' in navigator.clipboard &&
-                    typeof window.ClipboardItem !== 'undefined'
-                ) {
-                    const item = new ClipboardItem({ 'image/png': blob });
-                    await navigator.clipboard.write([item]);
-                    setCopied(true);
-                    window.setTimeout(() => setCopied(false), 1500);
-                } else if (navigator.clipboard && 'writeText' in navigator.clipboard) {
-                    // Fallback: copy data URL as text (not ideal but better than nothing)
-                    const dataUrl = await blobToDataURL(blob);
-                    await navigator.clipboard.writeText(dataUrl);
-                    setCopied(true);
-                    window.setTimeout(() => setCopied(false), 1500);
-                } else {
-                    // As a last resort, do nothing silently or consider showing a message
-                }
-            } catch {
-                // ignore
-            }
-        })();
-    }, [getClonedSvg, svgToPngBlob]);
+    // const [copied, setCopied] = useState(false);
+    //
+    // const handleCopy = useCallback(() => {
+    //     (async () => {
+    //         try {
+    //             const clonedSvg = getClonedSvg();
+    //             if (!clonedSvg) return;
+    //
+    //             const blob = await svgToPngBlob(clonedSvg, 2, '#ffffff');
+    //
+    //             if (
+    //                 navigator.clipboard &&
+    //                 'write' in navigator.clipboard &&
+    //                 typeof window.ClipboardItem !== 'undefined'
+    //             ) {
+    //                 const item = new ClipboardItem({ 'image/png': blob });
+    //                 await navigator.clipboard.write([item]);
+    //                 setCopied(true);
+    //                 window.setTimeout(() => setCopied(false), 1500);
+    //             } else if (navigator.clipboard && 'writeText' in navigator.clipboard) {
+    //                 // Fallback: copy data URL as text (not ideal but better than nothing)
+    //                 const dataUrl = await blobToDataURL(blob);
+    //                 await navigator.clipboard.writeText(dataUrl);
+    //                 setCopied(true);
+    //                 window.setTimeout(() => setCopied(false), 1500);
+    //             } else {
+    //                 // As a last resort, do nothing silently or consider showing a message
+    //             }
+    //         } catch {
+    //             // ignore
+    //         }
+    //     })();
+    // }, [getClonedSvg, svgToPngBlob]);
 
     return (
         <AlertDialog open={open} onOpenChange={handleOpenChange}>
@@ -198,7 +197,7 @@ export default function QRDialog({children, pin}: QRDialogProps) {
                     <AlertDialogDescription>
                         <div className="flex justify-center min-w-full">
                             <div ref={qrContainerRef} className="bg-white rounded-lg p-4 w-min ring">
-                                <QRCode bgColor={"white"} fgColor={"black"} value={pin}  title={pin}/>
+                                <QRCode bgColor={"white"} fgColor={"black"} value={pin} title={pin}/>
                             </div>
                         </div>
                     </AlertDialogDescription>
@@ -210,13 +209,13 @@ export default function QRDialog({children, pin}: QRDialogProps) {
                     )}
                 >
                     <AlertDialogCancel className="sm:mr-auto">Close</AlertDialogCancel>
-                    <Button onClick={handleCopy}>
-                        {copied ? (
-                            <span className="flex items-center"><Check className="mr-2 h-4 w-4" />Copied</span>
-                        ) : (
-                            <span className="flex items-center"><Copy className="mr-2 h-4 w-4" />Copy QR</span>
-                        )}
-                    </Button>
+                    {/*<Button onClick={handleCopy}>*/}
+                    {/*    {copied ? (*/}
+                    {/*        <span className="flex items-center"><Check className="mr-2 h-4 w-4" />Copied</span>*/}
+                    {/*    ) : (*/}
+                    {/*        <span className="flex items-center"><Copy className="mr-2 h-4 w-4" />Copy QR</span>*/}
+                    {/*    )}*/}
+                    {/*</Button>*/}
                     <Button onClick={() => handleSave('svg')}>Save as .svg</Button>
                     <Button onClick={() => handleSave('png')}>Save as .png</Button>
                 </div>

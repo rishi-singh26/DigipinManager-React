@@ -20,7 +20,7 @@ function SavedDigipinsList() {
             {!loading && error && (
                 <div className="px-3 py-2 text-sm text-red-500">{error}</div>
             )}
-            {!loading && !error && digipins.length === 0 && (
+            {!loading && !error && !showOnlyFavourites && digipinsToBeShown.length === 0 && (
                 <div className="px-3 py-2 text-sm text-muted-foreground text-center">No digipins yet.<br/>Click on the
                     map to add
                     one.</div>
@@ -37,7 +37,7 @@ function SavedDigipinsList() {
                                 "flex justify-between items-center w-full py-2 ps-3 pe-1",
                                 "hover:bg-sidebar-accent group-data-[state=open]/collapsible:bg-sidebar-accent",
                                 "group-data-[state=closed]/collapsible:rounded-b-md rounded-t-md",
-                                "hover:text-sidebar-accent-foreground"
+                                "hover:text-sidebar-accent-foreground ring ring-sidebar-border"
                             )}
                         >
                             <SavedPinHeader pin={pin} />
@@ -46,7 +46,7 @@ function SavedDigipinsList() {
                                 className="transition-transform group-data-[state=open]/collapsible:rotate-90 ml-2"/>
                         </CollapsibleTrigger>
                         <CollapsibleContent>
-                            <SidebarGroupContent className="bg-sidebar-accent rounded-b-md">
+                            <SidebarGroupContent className="bg-sidebar-accent rounded-b-md ring ring-sidebar-border">
                                 <SavedPinDetail pin={pin}/>
                             </SidebarGroupContent>
                         </CollapsibleContent>
