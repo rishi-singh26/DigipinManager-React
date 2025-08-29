@@ -1,19 +1,11 @@
 import { AppSidebar } from "@/components/sidebar/app-sidebar.tsx"
-import {
-    Breadcrumb,
-    BreadcrumbItem,
-    BreadcrumbLink,
-    BreadcrumbList,
-    BreadcrumbPage,
-    BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb"
 import { Separator } from "@/components/ui/separator"
 import {
     SidebarInset,
     SidebarProvider,
     SidebarTrigger,
 } from "@/components/ui/sidebar"
-import {ModeToggle} from "@/components/theaming/mode-toggle.tsx";
+import {AppOptions} from "@/components/app-options.tsx";
 import MapView from "@/components/map-view.tsx"
 import StorageNoticeDialog from "@/components/storage/storage-notice-dialog";
 
@@ -26,23 +18,10 @@ export default function Page() {
                     <div className="flex items-center">
                         <SidebarTrigger className="-ml-1" />
                         <Separator orientation="vertical" className="mr-2 h-4" />
-                        <Breadcrumb>
-                            <BreadcrumbList>
-                                <BreadcrumbItem className="hidden md:block">
-                                    <BreadcrumbLink href="#">
-                                        Building Your Application
-                                    </BreadcrumbLink>
-                                </BreadcrumbItem>
-                                <BreadcrumbSeparator className="hidden md:block" />
-                                <BreadcrumbItem>
-                                    <BreadcrumbPage>Data Fetching</BreadcrumbPage>
-                                </BreadcrumbItem>
-                            </BreadcrumbList>
-                        </Breadcrumb>
                     </div>
                     <div className="flex items-center gap-2">
                         <StorageNoticeDialog />
-                        <ModeToggle />
+                        <AppOptions />
                     </div>
                 </header>
                 <div className="flex items-center justify-center w-full h-full">

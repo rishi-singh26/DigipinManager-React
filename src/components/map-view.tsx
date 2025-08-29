@@ -25,7 +25,7 @@ function MapView() {
     const [clickedCoords, setClickedCoords] = React.useState<google.maps.LatLng | null>(null)
     const {isDark} = useTheme()
     const {updateDigipin, setMap} = useAppState();
-    const {digipins} = useDigipinStorage()
+    const {digipins, favouriteDigipins} = useDigipinStorage()
 
     const onLoad = React.useCallback(function callback(map: google.maps.Map) {
         const bounds = new window.google.maps.LatLngBounds(defaultBounds)
@@ -66,7 +66,7 @@ function MapView() {
             onClick={handleMapClick}
         >
             {clickedCoords && <Marker position={clickedCoords}/>}
-            {digipins.map((pin) => (
+            {[...digipins, ...favouriteDigipins].map((pin) => (
                 <Marker
                     key={pin.id}
                     position={{lat: pin.latitude, lng: pin.longitude}}

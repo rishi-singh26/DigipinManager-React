@@ -22,7 +22,7 @@ function  CurrentDigipin() {
         }
     }
 
-    if (!digipin || !address || !latitude || !longitude) {
+    if (!digipin || !latitude || !longitude) {
         return <></>;
     }
     return (

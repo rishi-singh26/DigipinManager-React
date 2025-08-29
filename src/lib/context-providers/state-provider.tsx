@@ -1,5 +1,6 @@
 import * as React from "react";
 import {createContext, useContext, useMemo, useState} from "react"
+import {GeocodingUtil} from "@/lib/utils/geocoding-util.ts";
 
 type StateProviderProps = {
     children: React.ReactNode
@@ -56,7 +57,15 @@ export function StateProvider({children, ...props}: StateProviderProps) {
         setDigipin(digipin);
         setLatitude(latitude);
         setLongitude(longitude);
-        setAddress("Bengaluru, karnataka, 560067, India"); // get address and update here
+
+        // Get address from lat/lng
+        GeocodingUtil.getAddressFromLatLng(latitude, longitude).then((response) => {
+            if (response.status) {
+                setAddress(response.address);
+            } else {
+                setAnyError(response.message);
+            }
+        })
     }
 
     const value = useMemo<StateProviderState>(() => ({

@@ -8,6 +8,7 @@ import {useAppState} from "@/lib/context-providers/state-provider.tsx";
 import QRDialog from "@/components/qr/qr-dialog.tsx";
 import ConfirmationDialog from "@/components/overlay/confirmation-dialog.tsx";
 import {useOverlay} from "@/lib/context-providers/overlay-provider.tsx";
+import {cn} from "@/lib/utils/utils.ts";
 
 function SavedPinDetail({pin}: { pin: DigipinRecord }) {
     const {map} = useAppState();
@@ -54,8 +55,14 @@ function SavedPinDetail({pin}: { pin: DigipinRecord }) {
                 <Button variant="outline" size="sm" onClick={navigateToLocation}><CornerUpRight
                     color="#0d75fc"/></Button>
                 <Button variant={"outline"} size="sm" onClick={toggleFavouritePin}>
-                    {!pin.favourite && <Star color="#0d75fc"/>}
-                    {pin.favourite && <StarOff color="#0d75fc"/>}
+                    <Star color="#0d75fc" className={cn(
+                        "h-[1.2rem] w-[1.2rem] scale-100 rotate-0 transition-all",
+                        pin.favourite ?"scale-0 -rotate-90" : ""
+                    )} />
+                    <StarOff color="#0d75fc" className={cn(
+                        "absolute h-[1.2rem] w-[1.2rem] scale-0 rotate-90 transition-all",
+                        pin.favourite ?"scale-100 rotate-0" : ""
+                    )} />
                 </Button>
                 <MoreOptions latitude={pin.latitude} longitude={pin.longitude}/>
                 <Button variant="outline" size="sm" onClick={confirmDelete}>
