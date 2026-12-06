@@ -8,6 +8,9 @@ import { ToastProvider } from '@/context/toast'
 import { SheetProvider } from '@/context/sheet'
 import { PinsProvider } from '@/context/pins'
 import { SelectionProvider } from '@/context/selection'
+import { registerSW } from 'virtual:pwa-register'
+
+registerSW({ immediate: true })
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
