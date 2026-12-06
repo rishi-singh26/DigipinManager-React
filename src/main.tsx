@@ -1,22 +1,26 @@
-import {StrictMode} from 'react'
-import {createRoot} from 'react-dom/client'
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import 'leaflet/dist/leaflet.css'
 import './index.css'
-import App from './App.tsx'
-import {ThemeProvider} from '@/lib/context-providers/theme-provider.tsx'
-import {DigipinStorageProvider} from '@/lib/context-providers/digipin-storage-provider.tsx'
-import {StateProvider} from "@/lib/context-providers/state-provider.tsx";
-import {OverlayProvider} from "@/lib/context-providers/overlay-provider.tsx";
+import App from './App'
+import { ThemeProvider } from '@/context/theme'
+import { ToastProvider } from '@/context/toast'
+import { SheetProvider } from '@/context/sheet'
+import { PinsProvider } from '@/context/pins'
+import { SelectionProvider } from '@/context/selection'
 
 createRoot(document.getElementById('root')!).render(
-    <StrictMode>
-        <StateProvider>
-            <ThemeProvider>
-                <DigipinStorageProvider>
-                    <OverlayProvider>
-                        <App/>
-                    </OverlayProvider>
-                </DigipinStorageProvider>
-            </ThemeProvider>
-        </StateProvider>
-    </StrictMode>,
+  <StrictMode>
+    <ThemeProvider>
+      <ToastProvider>
+        <SheetProvider>
+          <PinsProvider>
+            <SelectionProvider>
+              <App />
+            </SelectionProvider>
+          </PinsProvider>
+        </SheetProvider>
+      </ToastProvider>
+    </ThemeProvider>
+  </StrictMode>,
 )

@@ -1,81 +1,129 @@
-import React from 'react'
-import {GoogleMap, Marker, useJsApiLoader} from '@react-google-maps/api'
-import {darkMapStyle} from "@/assets/dark-map-style.ts";
-import DIGIPIN from "@/lib/digipin.ts";
-import {useTheme} from "@/lib/context-providers/theme-provider.tsx";
-import {useAppState} from "@/lib/context-providers/state-provider.tsx";
-import {useDigipinStorage} from "@/lib/context-providers/digipin-storage-provider.tsx";
+import { memo, useEffect, useState } from 'react'
+import L from 'leaflet'
+import { MapContainer, Marker, TileLayer, ZoomControl, useMap, useMapEvents } from 'react-leaflet'
+import { Maximize2, Minimize2 } from 'lucide-react'
+import { useTheme } from '@/context/theme'
+import { usePins } from '@/context/pins'
+import { useSelection } from '@/context/selection'
 
-const containerStyle = {
-    width: '100%',
-    height: '100%',
+// Area around India Gate, as in the original app.
+const CENTER: [number, number] = [28.612896, 77.229519]
+const INITIAL_ZOOM = 14
+const MAX_ZOOM = 19
+
+// OpenStreetMap tiles need no key. Dark mode darkens them with a CSS filter (see .map-dark in index.css),
+// because the common free dark basemaps (CARTO etc.) now require API keys.
+const TILE_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png'
+const ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+
+// Leaflet's bundled marker images do not resolve under Vite, so markers are inline-SVG divIcons.
+const savedIcon = L.divIcon({
+  className: 'dp-marker',
+  html: '<div style="width:10px;height:10px;border-radius:50%;background:var(--accent);border:1.5px solid var(--bg);box-shadow:0 0 0 1px var(--border-hover)"></div>',
+  iconSize: [10, 10],
+  iconAnchor: [5, 5],
+})
+const selectedIcon = L.divIcon({
+  className: 'dp-marker',
+  html: '<svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M13 1C7.5 1 3 5.4 3 10.8C3 17.5 13 25 13 25C13 25 23 17.5 23 10.8C23 5.4 18.5 1 13 1Z" fill="var(--accent)" stroke="var(--bg)" stroke-width="1.5"/><circle cx="13" cy="10.5" r="3.6" fill="var(--bg)"/></svg>',
+  iconSize: [26, 26],
+  iconAnchor: [13, 25],
+})
+
+function MapEvents() {
+  const { select } = useSelection()
+  useMapEvents({
+    click(e) {
+      const { lat, lng } = e.target.wrapLatLng(e.latlng) // panning past the antimeridian can yield lng > 180
+      select(lat, lng, { reveal: 'half' })
+    },
+  })
+  return null
 }
 
-const center = {lat: 28.612896, lng: 77.229519}
-const defaultBounds = {
-    south: 28.60841266061508,
-    west: 77.22524355883026,
-    north: 28.617379148019015,
-    east: 77.23379444116974
+/** Shares the map instance with the rest of the app and keeps its size in sync with its container. */
+function MapBridge() {
+  const map = useMap()
+  const { setMap } = useSelection()
+
+  useEffect(() => {
+    setMap(map)
+    return () => setMap(null)
+  }, [map, setMap])
+
+  useEffect(() => {
+    const el = map.getContainer()
+    const ro = new ResizeObserver(() => map.invalidateSize({ animate: false }))
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [map])
+  return null
+}
+
+function Markers() {
+  const { pins } = usePins()
+  const { selection, select } = useSelection()
+  return (
+    <>
+      {pins.map((p) => (
+        <Marker
+          key={p.id}
+          position={[p.latitude, p.longitude]}
+          icon={savedIcon}
+          title={p.id}
+          eventHandlers={{ click: () => select(p.latitude, p.longitude, { address: p.address || undefined, reveal: 'half' }) }}
+        />
+      ))}
+      {selection && (
+        <Marker position={[selection.latitude, selection.longitude]} icon={selectedIcon} interactive={false} zIndexOffset={1000} />
+      )}
+    </>
+  )
+}
+
+function FullscreenButton() {
+  const [full, setFull] = useState(() => !!document.fullscreenElement)
+  useEffect(() => {
+    const onChange = () => setFull(!!document.fullscreenElement)
+    document.addEventListener('fullscreenchange', onChange)
+    return () => document.removeEventListener('fullscreenchange', onChange)
+  }, [])
+
+  if (!document.fullscreenEnabled) return null
+  const toggle = () => {
+    const op = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()
+    op.catch(() => {})
+  }
+  const Icon = full ? Minimize2 : Maximize2
+  return (
+    <button
+      onClick={toggle}
+      title={full ? 'Exit fullscreen' : 'Fullscreen'}
+      aria-label={full ? 'Exit fullscreen' : 'Fullscreen'}
+      className="absolute right-4 top-4 z-[1000] flex size-9 items-center justify-center rounded-sm border bg-bg2 text-muted hover:bg-bg3 hover:text-fg"
+    >
+      <Icon size={14} />
+    </button>
+  )
 }
 
 function MapView() {
-    const apiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY as string | undefined
-    const {isLoaded} = useJsApiLoader({id: 'google-map-script', googleMapsApiKey: apiKey ?? ''});
-    const [clickedCoords, setClickedCoords] = React.useState<google.maps.LatLng | null>(null)
-    const {isDark} = useTheme()
-    const {updateDigipin, setMap} = useAppState();
-    const {digipins, favouriteDigipins} = useDigipinStorage()
-
-    const onLoad = React.useCallback(function callback(map: google.maps.Map) {
-        const bounds = new window.google.maps.LatLngBounds(defaultBounds)
-        map.fitBounds(bounds)
-
-        setMap(map)
-    }, [setMap])
-
-    const onUnmount = React.useCallback(function callback() {
-        setMap(null)
-    }, [setMap])
-
-    const handleMapClick = async (event: google.maps.MapMouseEvent) => {
-        const coords = event.latLng;
-        if (coords) {
-            setClickedCoords(coords);
-            const lat = coords.lat();
-            const lng = coords.lng();
-            const digipin = DIGIPIN.getDIGIPINFromLatLon(lat, lng)
-            updateDigipin(digipin, lat, lng);
-        }
-    }
-
-    if (!apiKey) {
-        console.warn('VITE_GOOGLE_MAPS_API_KEY is not set. Google Map will not load without a valid API key.')
-    }
-
-    return isLoaded ? (
-        <GoogleMap
-            mapContainerStyle={containerStyle}
-            center={center}
-            zoom={10}
-            onLoad={onLoad}
-            onUnmount={onUnmount}
-            options={{
-                styles: isDark ? darkMapStyle : null
-            }}
-            onClick={handleMapClick}
-        >
-            {clickedCoords && <Marker position={clickedCoords}/>}
-            {[...digipins, ...favouriteDigipins].map((pin) => (
-                <Marker
-                    key={pin.id}
-                    position={{lat: pin.latitude, lng: pin.longitude}}
-                />
-            ))}
-        </GoogleMap>
-    ) : (
-        <></>
-    )
+  const { isDark } = useTheme()
+  return (
+    <div className={`relative size-full${isDark ? ' map-dark' : ''}`}>
+      <MapContainer center={CENTER} zoom={INITIAL_ZOOM} maxZoom={MAX_ZOOM} zoomControl={false} worldCopyJump className="size-full">
+        <TileLayer url={TILE_URL} attribution={ATTRIBUTION} maxZoom={MAX_ZOOM} maxNativeZoom={19} />
+        <ZoomControl position="bottomright" />
+        <MapBridge />
+        <MapEvents />
+        <Markers />
+      </MapContainer>
+      <div className="pointer-events-none absolute left-4 top-4 z-[1000] rounded-full border bg-bg2 px-3 py-1.5 text-[10.5px] tracking-wide text-dim">
+        Click anywhere to drop a pin
+      </div>
+      <FullscreenButton />
+    </div>
+  )
 }
 
-export default React.memo(MapView)
+export default memo(MapView)
