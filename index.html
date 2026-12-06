@@ -46,11 +46,7 @@
         <div class="m-row"><b></b><span>39J-47L-9K4K<small>Humayun's Tomb</small></span><s style="color:var(--dim)">★</s></div>
         <div class="m-row"><b></b><span>39J-424-73L6<small>Khan Market</small></span><s style="color:var(--dim)">★</s></div>
       </div>
-      <div class="m-map">
-        <span class="m-badge">Click anywhere to drop a pin</span>
-        <span class="m-dot" style="left:30%;top:60%"></span><span class="m-dot" style="left:44%;top:30%"></span><span class="m-dot" style="left:72%;top:68%"></span><span class="m-dot" style="left:84%;top:26%"></span>
-        <span class="m-ring"></span>
-        <svg class="m-pin" viewBox="0 0 26 26" fill="none"><path d="M13 1C7.5 1 3 5.4 3 10.8C3 17.5 13 25 13 25C13 25 23 17.5 23 10.8C23 5.4 18.5 1 13 1Z" fill="var(--accent)" stroke="var(--bg)" stroke-width="1.5"/><circle cx="13" cy="10.5" r="3.6" fill="var(--bg)"/></svg>
+      <div class="m-map"><div id="mockMap" class="lmap"></div><span class="m-badge">Click anywhere to drop a pin</span>
       </div>
     </div>
   </div>
@@ -92,16 +88,14 @@
 </div></section>
 
 <section class="s" id="try"><div class="wrap">
-  <div class="head"><div class="eyebrow rv">Try it</div><h2 class="rv" style="--d:.05s">Drop a pin right here</h2><p class="lead rv" style="--d:.1s">Click anywhere on the grid. This is a lightweight preview of the app's pin-dropping — the full app adds saving, search, QR and export.</p></div>
+  <div class="head"><div class="eyebrow rv">Try it</div><h2 class="rv" style="--d:.05s">Drop a pin right here</h2><p class="lead rv" style="--d:.1s">Click anywhere on the map. This is a lightweight preview of the app's pin-dropping — the full app adds saving, search, QR and export.</p></div>
   <div class="demo">
-    <button class="dmap rv left" id="dmap" type="button" aria-label="Demo map: click to drop a pin"><span class="hint">Click anywhere to drop a pin</span>
-      <svg id="dpin" viewBox="0 0 26 26" fill="none" aria-hidden="true"><path d="M13 1C7.5 1 3 5.4 3 10.8C3 17.5 13 25 13 25C13 25 23 17.5 23 10.8C23 5.4 18.5 1 13 1Z" fill="var(--accent)" stroke="var(--bg)" stroke-width="1.5"/><circle cx="13" cy="10.5" r="3.6" fill="var(--bg)"/></svg>
-    </button>
+    <div class="dmap rv left" id="dmap" role="application" aria-label="Demo map: click to drop a pin"><span class="hint">Click anywhere to drop a pin</span></div>
     <div class="dpanel rv right">
       <div><div class="lbl">Your DIGIPIN</div><div id="dcode" aria-live="polite">—</div></div>
       <div><div class="lbl">Coordinates</div><div id="dcoord">—</div></div>
       <div class="row"><button class="btn" id="dcopy" type="button">Copy code</button><a class="btn primary" href="app/">Save it in the app</a></div>
-      <p class="dnote">Real DIGIPINs, computed in your browser for a sample area of central Delhi.</p>
+      <p class="dnote">Real DIGIPINs, computed in your browser. Pan and zoom, then click anywhere in India.</p>
     </div>
   </div>
 </div></section>

@@ -1,7 +1,9 @@
 import '@fontsource-variable/fraunces/opsz.css'
 import '@fontsource-variable/fraunces/opsz-italic.css'
 import './landing.css'
+import L from 'leaflet'
 import { encodeDigipin } from '@/lib/digipin'
+import { createMap, dotIcon, pinIcon } from './maps'
 
 const $ = <T extends Element = HTMLElement>(s: string, c: ParentNode = document) => c.querySelector<T>(s)!
 const $$ = <T extends Element = HTMLElement>(s: string, c: ParentNode = document) => Array.from(c.querySelectorAll<T>(s))
@@ -118,25 +120,45 @@ new IntersectionObserver(
   { threshold: 0.5 },
 ).observe($('#anat'))
 
-// Live demo: the grid maps onto a sample area of central Delhi and uses the app's real encoder.
-const AREA = { latMin: 28.54, latMax: 28.7, lngMin: 77.14, lngMax: 77.31 }
+// Hero mockup: a real, non-interactive map with the same places as the sidebar rows.
+const MOCK_PLACES: [number, number][] = [
+  [28.612896, 77.229519], // India Gate
+  [28.593292, 77.250731], // Humayun's Tomb
+  [28.600234, 77.227264], // Khan Market
+]
+const MOCK_SELECTED: [number, number] = [28.620054, 77.225442] // the code shown in the mockup's selection card
+const mockMap = createMap($('#mockMap'), {
+  zoomControl: false,
+  dragging: false,
+  touchZoom: false,
+  scrollWheelZoom: false,
+  doubleClickZoom: false,
+  boxZoom: false,
+  keyboard: false,
+})
+mockMap.fitBounds(L.latLngBounds([...MOCK_PLACES, MOCK_SELECTED]), { padding: [60, 60], maxZoom: 15 })
+MOCK_PLACES.forEach((p) => L.marker(p, { icon: dotIcon, interactive: false, keyboard: false }).addTo(mockMap))
+L.marker(MOCK_SELECTED, { icon: pinIcon(!reduce), interactive: false, keyboard: false }).addTo(mockMap)
+
+// Live demo: a real map; clicking drops a pin and shows its DIGIPIN from the app's encoder.
 const dmap = $('#dmap')
-const dpin = $<SVGElement>('#dpin')
 const dcode = $('#dcode')
 const dcoord = $('#dcoord')
-function place(x: number, y: number) {
-  const lat = AREA.latMax - y * (AREA.latMax - AREA.latMin)
-  const lng = AREA.lngMin + x * (AREA.lngMax - AREA.lngMin)
-  dpin.style.left = `${x * 100}%`
-  dpin.style.top = `${y * 100}%`
-  dcode.textContent = encodeDigipin(lat, lng) ?? '—'
+const demoMap = createMap(dmap, {
+  center: [28.612896, 77.229519],
+  zoom: 14,
+  scrollWheelZoom: false, // don't hijack page scrolling
+  dragging: !L.Browser.mobile,
+})
+const demoPin = L.marker(demoMap.getCenter(), { icon: pinIcon(), keyboard: false }).addTo(demoMap)
+function place(ll: L.LatLng) {
+  const { lat, lng } = demoMap.wrapLatLng(ll)
+  demoPin.setLatLng(ll)
+  dcode.textContent = encodeDigipin(lat, lng) ?? 'Outside India'
   dcoord.textContent = `${lat.toFixed(6)}, ${lng.toFixed(6)}`
 }
-dmap.addEventListener('click', (e) => {
-  const r = dmap.getBoundingClientRect()
-  place((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height)
-})
-place(0.55, 0.45)
+demoMap.on('click', (e: L.LeafletMouseEvent) => place(e.latlng))
+place(demoMap.getCenter())
 
 const copyBtn = $('#dcopy')
 copyBtn.addEventListener('click', () => {
