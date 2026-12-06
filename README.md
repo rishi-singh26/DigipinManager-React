@@ -10,3 +10,12 @@ Find, save and share DIGIPIN codes (India Post's 4 m × 4 m grid addresses). A R
 
 ## Scripts
 `npm run dev` · `npm run build` · `npm run lint` · `npx vitest run`
+
+## Pages
+The build has two entry points:
+
+- `/` — landing page (`index.html`, styles and scripts in `src/landing/`; plain TS, no React). Its demo uses the real encoder from `src/lib/digipin.ts`.
+- `/app/` — the map app (`app/index.html` → `src/main.tsx`).
+
+Both are plain files in `dist/`, so GitHub Pages serves them with no routing workarounds. Set `BASE_PATH` (see
+`.github/workflows/deploy.yml`) when serving from `<user>.github.io/<repo>/`; the landing page links to the app with a relative `app/`.

@@ -34,7 +34,7 @@ jobs:
           # Use /${{ github.event.repository.name }}/ if serving from <user>.github.io/<repo>/.
           BASE_PATH: /
 
-      # Serve index.html for unknown paths and skip Jekyll processing
+      # Unknown paths fall back to the landing page; skip Jekyll processing
       - run: |
           cp dist/index.html dist/404.html
           touch dist/.nojekyll
