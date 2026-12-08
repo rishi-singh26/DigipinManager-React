@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Map as AppleMapInstance, MapConstructorOptions, MapKit } from '@apple/mapkit-loader'
 import { getMapKit, subscribeMapKitError } from '@/lib/mapkit'
 import { cn } from '@/lib/cn'
@@ -149,10 +149,17 @@ export function AppleMap({
   }, [ready])
 
   const error = loadError ?? authError
-  const retry = () => {
+  const retry = useCallback(() => {
     setLoadError(null)
     setAttempt((n) => n + 1)
-  }
+  }, [])
+
+  // A load that failed offline is retried as soon as the connection returns.
+  useEffect(() => {
+    if (!loadError) return
+    window.addEventListener('online', retry)
+    return () => window.removeEventListener('online', retry)
+  }, [loadError, retry])
 
   return (
     <div className={cn('relative', className)}>
@@ -160,9 +167,10 @@ export function AppleMap({
       {error ? (
         <div role="alert" className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-side p-6 text-center text-sm text-muted">
           <p className="m-0 max-w-sm">{error}</p>
-          {loadError && import.meta.env.VITE_MAPKIT_TOKEN && (
-            <button onClick={retry} className="rounded-full bg-btn px-4 py-1.5 text-white hover:bg-btn-hover">
-              Try again
+          {/* MapKit cannot be reconfigured after it rejects, and an installed app has no reload button of its own. */}
+          {import.meta.env.VITE_MAPKIT_TOKEN && (
+            <button onClick={loadError ? retry : () => location.reload()} className="rounded-full bg-btn px-4 py-1.5 text-white hover:bg-btn-hover">
+              {loadError ? 'Try again' : 'Reload'}
             </button>
           )}
         </div>

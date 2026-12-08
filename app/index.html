@@ -8,9 +8,21 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Digipin" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
     <title>Digipin Manager</title>
+    <script>
+      // Apply the saved theme before first paint, so a dark launch does not flash white (see src/context/theme.tsx).
+      ;(function () {
+        var t
+        try {
+          t = localStorage.getItem('digipin-theme')
+        } catch (e) {}
+        var dark = t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light')
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#1c1c1e' : '#ffffff')
+      })()
+    </script>
     <meta name="description" content="Find, save and share DIGIPIN codes for any location in India." />
   </head>
   <body>
