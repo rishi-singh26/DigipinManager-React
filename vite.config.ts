@@ -42,18 +42,6 @@ export default defineConfig({
         navigateFallback: `${base}app/index.html`,
         navigateFallbackAllowlist: [new RegExp(`^${base}app/`)],
         cleanupOutdatedCaches: true,
-        runtimeCaching: [
-          {
-            // OpenStreetMap tiles: cache what the user has viewed so those areas work offline.
-            urlPattern: /^https:\/\/tile\.openstreetmap\.org\//,
-            handler: 'CacheFirst',
-            options: {
-              cacheName: 'osm-tiles',
-              expiration: { maxEntries: 500, maxAgeSeconds: 60 * 60 * 24 * 30 },
-              cacheableResponse: { statuses: [200] },
-            },
-          },
-        ],
       },
     }),
   ],

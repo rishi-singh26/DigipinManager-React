@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from 'react'
+import { useState } from 'react'
 import { PanelLeft } from 'lucide-react'
 import MapView from '@/components/map-view'
 import { Sidebar } from '@/components/sidebar/sidebar'
@@ -13,7 +13,7 @@ import { useSheet } from '@/context/sheet'
 export default function App() {
   const { mobile } = useSheet()
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false) // desktop only
-  const [sheetLift, setSheetLift] = useState(0) // px the mobile sheet covers; lifts map controls
+  const [sheetLift, setSheetLift] = useState(0) // px the mobile sheet covers; insets the map
   const [convertOpen, setConvertOpen] = useState(false)
   const [info, setInfo] = useState<InfoKey | null>(null)
 
@@ -41,10 +41,10 @@ export default function App() {
           <AppMenu onConvert={() => setConvertOpen(true)} onInfo={setInfo} />
         </div>
       </header>
-      <div className="relative flex min-h-0 flex-1 overflow-hidden" style={{ '--sheet-lift': `${mobile ? sheetLift : 0}px` } as CSSProperties}>
+      <div className="relative flex min-h-0 flex-1 overflow-hidden">
         {!mobile && <Sidebar collapsed={sidebarCollapsed} />}
         <main className="relative min-w-0 flex-1">
-          <MapView />
+          <MapView bottomInset={mobile ? sheetLift : 0} />
         </main>
         {mobile && <MobileSheet onLiftChange={setSheetLift} />}
       </div>

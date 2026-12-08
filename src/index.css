@@ -76,19 +76,5 @@
 .anim-pop { animation: pop-in 0.2s ease; }
 @media (prefers-reduced-motion: reduce) { .anim-fade, .anim-pop { animation: none; } }
 
-/* Leaflet theming */
-.leaflet-container { background: var(--side); font-family: var(--font-sans); cursor: crosshair; }
-.leaflet-container.leaflet-drag-target, .leaflet-dragging .leaflet-container { cursor: grabbing; }
-.leaflet-control-attribution { background: var(--glass) !important; color: var(--text-muted) !important; font-size: 10px !important; }
-.leaflet-control-attribution a { color: var(--accent) !important; }
-.leaflet-bar {
-  border: 0 !important; border-radius: 12px !important; overflow: hidden; box-shadow: 0 0 0 1px var(--line) !important;
-  backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
-}
-.leaflet-bar a { background: var(--glass) !important; color: var(--text-muted) !important; border-bottom-color: var(--line) !important; }
-.leaflet-bar a:hover { background: var(--fill) !important; color: var(--text) !important; }
-.dp-marker { background: transparent; border: 0; }
-.map-dark .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(0.95) contrast(0.9) saturate(0.7); }
-/* Mobile: keep zoom buttons and the OSM attribution above the bottom sheet */
-.leaflet-bottom { bottom: var(--sheet-lift, 0px); transition: bottom 0.3s cubic-bezier(.2, .8, .2, 1); }
-@media (prefers-reduced-motion: reduce) { .leaflet-bottom { transition: none; } }
+/* Apple Maps */
+.apple-map { cursor: crosshair; }

@@ -52,7 +52,7 @@ h1,h2,h3{font-weight:600}
 .hero h1{font-size:clamp(48px,9vw,96px);line-height:1.04;letter-spacing:-.04em;margin-bottom:8px}
 .hero .sub{font-size:clamp(21px,3.2vw,32px);line-height:1.2;color:var(--muted);letter-spacing:-.02em;font-weight:500;max-width:700px;margin:0 auto 34px}
 .hero .fine{margin-top:18px;font-size:14px;color:var(--muted);letter-spacing:-.01em}
-.stage{margin:72px auto 0;max-width:1068px;padding:0 22px}
+.stage{margin:72px auto 0;max-width:1068px;padding:0 22px 100px 22px}
 .win{background:var(--bg);border-radius:20px;box-shadow:var(--shadow);overflow:hidden;text-align:left;transform:scale(var(--s,.92));transform-origin:50% 0;will-change:transform}
 .win-bar{height:44px;background:var(--gray);border-bottom:1px solid var(--hair);display:flex;align-items:center;gap:8px;padding:0 16px}
 .win-bar i{width:12px;height:12px;border-radius:50%;background:var(--line)}
@@ -68,8 +68,6 @@ h1,h2,h3{font-weight:600}
 .pr s{margin-left:auto;text-decoration:none;color:var(--accent)}
 .pr s.off{color:var(--dim-icon)}
 .map{position:relative;background:var(--gray);isolation:isolate}
-@keyframes drop{0%{transform:translateY(-110px);opacity:0}12%{opacity:1}22%,88%{transform:none;opacity:1}100%{opacity:0}}
-@keyframes ring{0%,20%{transform:scale(.3);opacity:0}25%{opacity:.8}70%{transform:scale(4);opacity:0}100%{opacity:0}}
 @media(max-width:720px){.win-body{grid-template-columns:1fr;height:340px}.side{display:none}}
 .sec{padding:140px 0}
 .gray{background:var(--gray)}
@@ -137,25 +135,10 @@ footer{background:var(--gray);border-top:1px solid var(--line);padding:18px 0 28
 .f-in nav{display:flex;gap:20px}
 .f-in a:hover{color:var(--text);text-decoration:underline}
 
-/* Real maps (Leaflet + OpenStreetMap) in the hero window and the live demo */
+/* Apple Maps in the hero window and the live demo */
 .lmap{position:absolute;inset:0}
-.map .leaflet-container{pointer-events:none}
+.map .lmap{pointer-events:none}
 .map .hint{position:absolute;z-index:500;pointer-events:none;left:14px;top:14px;font-size:11px;color:var(--muted);background:var(--glass);box-shadow:0 0 0 1px var(--hair);padding:5px 11px;border-radius:980px;letter-spacing:-.01em}
-.leaflet-container{background:var(--gray);font-family:var(--font)}
-.dmap.leaflet-container{background:#1d1d1f;cursor:crosshair}
-.leaflet-control-attribution{background:var(--glass)!important;color:var(--muted)!important;font-size:10px!important}
-.leaflet-control-attribution a{color:var(--accent)!important}
-.leaflet-bar{border:0!important;box-shadow:0 0 0 1px var(--hair)!important;border-radius:12px!important;overflow:hidden}
-.leaflet-bar a{background:var(--glass)!important;color:var(--muted)!important;border-bottom-color:var(--hair)!important}
-.leaflet-bar a:hover{color:var(--text)!important}
-/* The demo sits on a black band in both themes. */
-.dmap .leaflet-control-attribution,.dmap .leaflet-bar a{background:rgba(44,44,46,.82)!important;color:#a1a1a6!important}
-.dmap .leaflet-control-attribution a{color:#2997ff!important}
-.dp-marker{background:transparent;border:0}
-.map-dark .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.95) contrast(.9) saturate(.7)}
-.lm-dot{width:9px;height:9px;box-sizing:content-box;margin:-2px;border-radius:50%;background:var(--blue);border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
-.lm-pin{position:relative;width:32px;height:32px}
-.lm-pin svg{position:relative;display:block;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
-.lm-anim svg{animation:drop 5s cubic-bezier(.3,1.4,.5,1) infinite}
-.lm-ring{position:absolute;left:9px;top:23px;width:14px;height:14px;box-sizing:border-box;border-radius:50%;border:2px solid var(--blue);animation:ring 5s ease-out infinite}
-@media(prefers-reduced-motion:reduce){.lm-ring{display:none}}
+.dmap .apple-map{position:absolute;inset:0;cursor:crosshair}
+.map-error{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;font-size:13px;color:var(--muted);background:var(--gray)}
+.dmap .map-error{color:#a1a1a6;background:#1d1d1f}
