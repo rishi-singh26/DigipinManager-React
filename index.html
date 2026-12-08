@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Digipin Manager — Every 4 metres of India, one short code</title>
+<title>Digipin Manager — Find, save and share DIGIPINs</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Digipin Manager lets you drop pins, generate DIGIPIN codes, save favourites, share QR codes and export — all privately in your browser.">
+<meta name="description" content="Digipin Manager makes India's digital addressing system simple. Drop a pin, get its DIGIPIN, and save or share it.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <script>
   // Match the theme picked inside the app (stored by src/context/theme.tsx) before first paint.
@@ -18,128 +18,111 @@
 <script type="module" src="/src/landing/main.ts"></script>
 </head>
 <body>
-<div id="progress"></div>
 
-<nav id="nav"><div class="wrap nav-in">
-  <a class="logo" href="#top" aria-label="Digipin Manager home"><span class="logo-mark"><svg width="17" height="17" viewBox="0 0 17 17" fill="none" aria-hidden="true"><rect x="1" y="4" width="15" height="10" rx="1.5" stroke="var(--bg)" stroke-width="1.4"/><line x1="1" y1="7.5" x2="16" y2="7.5" stroke="var(--bg)" stroke-width="1.4"/></svg></span>Digipin Manager</a>
-  <div class="nav-links"><a href="#features">Features</a><a href="#how">How it works</a><a href="#try">Try it</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a></div>
-  <a class="btn primary" href="app/">Open the app</a>
+
+<nav class="topnav"><div class="nav-in">
+  <a class="brand" href="#top">Digipin Manager</a>
+  <div class="links"><a href="#features">Features</a><a href="#how">How it works</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a></div>
+  <a class="nav-cta" href="https://apps.apple.com/in/app/digipin-manager/id6749537602" rel="noopener">Get</a>
 </div></nav>
 
-<header class="hero" id="top"><div class="wrap hero-in">
-  <div class="pill rv"><i></i>Built for India's 4m × 4m address grid</div>
-  <h1 class="rv" style="--d:.08s">Every 4 metres of India, <em>one short code.</em></h1>
-  <p class="lead rv" style="--d:.16s">Drop a pin anywhere, get its DIGIPIN instantly, and keep every place you care about organised, searchable and shareable — on your iPhone or right in your browser.</p>
-  <div class="cta-row rv" style="--d:.24s">
-    <a class="btn store" href="https://apps.apple.com/us/app/tempbox/id6749537602" rel="noopener"><svg width="20" height="22" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span class="store-t"><small>Download on the</small>App Store</span></a>
-    <a class="btn" href="app/">Use the web version →</a>
-  </div>
-  <p class="hero-note rv" style="--d:.3s">Free on iPhone (iOS 18 or later) · or open it in your browser. No sign-up.</p>
-
-  <div class="mock rv zoom" id="mock" style="--d:.35s" aria-hidden="true">
-    <div class="m-top"><i></i><i></i><i></i></div>
-    <div class="m-body">
-      <div class="m-side">
-        <div class="m-search">⌕ &nbsp;Search digipin…</div>
-        <div class="m-card"><div class="m-code">39J-42C-92M5</div><div class="m-co">28.620054, 77.225442</div></div>
-        <div class="m-row"><b></b><span>39J-429-L4P6<small>India Gate</small></span><s>★</s></div>
-        <div class="m-row"><b></b><span>39J-47L-9K4K<small>Humayun's Tomb</small></span><s style="color:var(--dim)">★</s></div>
-        <div class="m-row"><b></b><span>39J-424-73L6<small>Khan Market</small></span><s style="color:var(--dim)">★</s></div>
-      </div>
-      <div class="m-map"><div id="mockMap" class="lmap"></div><span class="m-badge">Click anywhere to drop a pin</span>
-      </div>
+<header class="hero" id="top">
+  <div class="wrap">
+    <h1 class="rv">Digipin Manager</h1>
+    <p class="sub rv" style="--d:.1s">Every 4 metres of India. One short code.</p>
+    <div class="btns rv" style="--d:.2s">
+      <a class="btn fill" href="https://apps.apple.com/in/app/digipin-manager/id6749537602" rel="noopener"><svg width="16" height="19" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>Download on the App Store</a>
+      <a class="btn line" href="app/">Use the web version</a>
     </div>
+    <p class="fine rv" style="--d:.28s">Free. Requires iOS 18 or later.</p>
   </div>
-</div></header>
+  <div class="stage"><div class="win rv" id="win" aria-hidden="true" style="--d:.3s">
+    <div class="win-bar"><i></i><i></i><i></i></div>
+    <div class="win-body">
+      <div class="side">
+        <div class="srch">Search digipin</div>
+        <div class="card"><b>39J-42C-92M5</b><span>28.620054, 77.225442</span></div>
+        <div class="pr"><i></i><span>39J-429-L4T4<small>India Gate</small></span><s>★</s></div>
+        <div class="pr"><i></i><span>39J-47L-9K47<small>Humayun's Tomb</small></span><s class="off">★</s></div>
+        <div class="pr"><i></i><span>39J-424-73PT<small>Khan Market</small></span><s class="off">★</s></div>
+      </div>
+      <div class="map"><div id="mockMap" class="lmap"></div><span class="hint">Click anywhere to drop a pin</span></div>
+    </div>
+  </div></div>
+</header>
 
-<section class="stats"><div class="wrap stats-in">
-  <div class="stat rv"><b><span style="display:inline;margin:0" data-count="4">0</span>m × <span style="display:inline;margin:0" data-count="4">0</span>m</b><span>grid unit precision</span></div>
-  <div class="stat rv" style="--d:.08s"><b data-count="10">0</b><span>character code</span></div>
-  <div class="stat rv" style="--d:.16s"><b data-count="16">0</b><span>unambiguous symbols</span></div>
-  <div class="stat rv" style="--d:.24s"><b data-count="0" data-text="Offline">0</b><span>computable, no server needed</span></div>
+<section class="sec gray" id="features"><div class="wrap">
+  <div class="center"><h2 class="h2 rv">Find. Save. Share.</h2><p class="lede rv" style="--d:.08s">Everything you need to work with DIGIPINs, in one simple map.</p></div>
+  <div class="tiles">
+    <article class="tile full rv"><div class="txt"><div class="kick">Drop a pin</div><h3>Tap anywhere.<br>Get the code.</h3><p>The exact DIGIPIN and coordinates for any spot appear instantly. No forms, no lookups.</p></div>
+      <div class="viz" aria-hidden="true"><div class="pinbox"><small>DIGIPIN</small><div class="vbig">39J-42C-92M5</div><small style="margin-top:8px">28.620054, 77.225442</small></div></div></article>
+    <article class="tile rv"><div class="kick">Convert</div><h3>Coordinates to DIGIPIN.</h3><p>Enter a latitude and longitude and get its code in one step.</p>
+      <div class="viz" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 8h13M13 4l4 4-4 4M20 16H7M11 12l-4 4 4 4"/></svg></div></article>
+    <article class="tile rv" style="--d:.08s"><div class="kick">Save</div><h3>Pin the places that matter.</h3><p>Save any DIGIPIN, star your favourites and filter to them in a tap.</p>
+      <div class="viz" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 17l-5.6 3 1.3-6.2L3 9.5l6.3-.7z"/></svg></div></article>
+    <article class="tile rv"><div class="kick">Share</div><h3>A QR for every location.</h3><p>Show a scannable code so anyone can get to the same spot.</p>
+      <div class="viz" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v1M17 20h4"/></svg></div></article>
+    <article class="tile rv" style="--d:.08s"><div class="kick">Search</div><h3>Find any saved pin instantly.</h3><p>Search by code or label as you type.</p>
+      <div class="viz" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></div></article>
+    <article class="tile rv"><div class="kick">Export</div><h3>Back up whenever you like.</h3><p>Download all your saved pins as JSON.</p>
+      <div class="viz" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg></div></article>
+    <article class="tile rv" style="--d:.08s"><div class="kick">Appearance</div><h3>Light, dark or automatic.</h3><p>Looks right at any hour, and follows your system setting.</p>
+      <div class="viz" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg></div></article>
+  </div>
 </div></section>
 
-<section class="s" id="features"><div class="wrap">
-  <div class="head"><div class="eyebrow rv">Features</div><h2 class="rv" style="--d:.05s">Everything you need to work with DIGIPINs</h2><p class="lead rv" style="--d:.1s">A focused toolkit for finding, converting, saving and sharing precise locations.</p></div>
-  <div class="fgrid">
-    <article class="fcard wide rv"><div class="ficon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 2C7.6 2 4 5.5 4 9.8 4 15.5 12 22 12 22s8-6.5 8-12.2C20 5.5 16.4 2 12 2z"/><circle cx="12" cy="9.5" r="2.8"/></svg></div><h3>Click to drop a pin</h3><p>Tap anywhere on the map and the exact DIGIPIN and coordinates appear instantly in your selection card — no forms, no lookups.</p></article>
-    <article class="fcard rv" style="--d:.08s"><div class="ficon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 7h10M7 12h10M7 17h6"/><path d="M17 15l3 3-3 3" /></svg></div><h3>Coordinate converter</h3><p>Paste a latitude and longitude and convert it to a DIGIPIN in one step.</p></article>
-    <article class="fcard rv"><div class="ficon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 17l-5.6 3 1.3-6.2L3 9.5l6.3-.7z"/></svg></div><h3>Saved &amp; favourites</h3><p>Save pins, star the important ones and filter your list down to favourites.</p></article>
-    <article class="fcard rv" style="--d:.08s"><div class="ficon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></div><h3>Instant search</h3><p>Find any saved place by its code or label as you type.</p></article>
-    <article class="fcard rv" style="--d:.16s"><div class="ficon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v1M17 20h4"/></svg></div><h3>QR sharing</h3><p>Generate a QR for any location so others can scan the code on the spot.</p></article>
-    <article class="fcard wide rv"><div class="ficon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg></div><h3>Export your pins</h3><p>Download all saved pins as JSON for backup or use in other tools.</p></article>
-    <article class="fcard rv" style="--d:.08s"><div class="ficon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg></div><h3>Light &amp; dark</h3><p>Switch themes or follow your system setting. Easy on the eyes any hour.</p></article>
-  </div>
-</div></section>
-
-<section class="s how" id="how"><div class="wrap">
-  <div class="head"><div class="eyebrow rv">How it works</div><h2 class="rv" style="--d:.05s">From a spot on the map to a code, in three steps</h2></div>
-  <div class="steps" id="steps"><div class="line"></div>
-    <div class="step rv"><div class="num">1</div><h3>Pick a place</h3><p>Click the map, or type latitude and longitude into the converter.</p></div>
-    <div class="step rv" style="--d:.12s"><div class="num">2</div><h3>Get the DIGIPIN</h3><p>The location's 10-character code is derived directly from its coordinates.</p></div>
-    <div class="step rv" style="--d:.24s"><div class="num">3</div><h3>Save &amp; share</h3><p>Copy it, show a QR, favourite it, or export your whole collection.</p></div>
-  </div>
-  <div class="anat rv zoom" id="anat">
-    <div class="eyebrow">Anatomy of a DIGIPIN</div>
-    <div class="code" id="anatCode" aria-label="Example DIGIPIN 39J-42C-92M5"></div>
-    <div class="palette" id="palette" aria-hidden="true"></div>
-    <small>Ten characters, drawn from sixteen that avoid look-alikes — grouped 3-3-4 so they're easy to read aloud.</small>
-  </div>
-</div></section>
-
-<section class="s" id="try"><div class="wrap">
-  <div class="head"><div class="eyebrow rv">Try it</div><h2 class="rv" style="--d:.05s">Drop a pin right here</h2><p class="lead rv" style="--d:.1s">Click anywhere on the map. This is a lightweight preview of the app's pin-dropping — the full app adds saving, search, QR and export.</p></div>
+<section class="sec dark" id="try"><div class="wrap center">
+  <h2 class="h2 rv">Try it.</h2><p class="lede rv" style="--d:.08s">Click anywhere on the map to drop a pin.</p>
   <div class="demo">
-    <div class="dmap rv left" id="dmap" role="application" aria-label="Demo map: click to drop a pin"><span class="hint">Click anywhere to drop a pin</span></div>
-    <div class="dpanel rv right">
-      <div><div class="lbl">Your DIGIPIN</div><div id="dcode" aria-live="polite">—</div></div>
-      <div><div class="lbl">Coordinates</div><div id="dcoord">—</div></div>
-      <div class="row"><button class="btn" id="dcopy" type="button">Copy code</button><a class="btn primary" href="app/">Save it in the app</a></div>
+    <div class="dmap rv map-dark" id="dmap" role="application" aria-label="Demo map: click to drop a pin"><span class="hint">Click anywhere to drop a pin</span></div>
+    <div class="dpanel rv" style="--d:.1s">
+      <div><div class="l">DIGIPIN</div><div id="dcode" aria-live="polite">—</div></div>
+      <div><div class="l">Coordinates</div><div id="dcoord">—</div></div>
+      <div class="row"><button class="btn line" id="dcopy" type="button">Copy code</button><a class="btn fill" href="app/">Open the app</a></div>
       <p class="dnote">Real DIGIPINs, computed in your browser. Pan and zoom, then click anywhere in India.</p>
     </div>
   </div>
 </div></section>
 
-<section class="s uses" id="use"><div class="wrap">
-  <div class="head"><div class="eyebrow rv">Use cases</div><h2 class="rv" style="--d:.05s">For anyone who needs to say exactly where</h2></div>
-  <div class="ugrid">
-    <div class="ucard rv"><div class="em">01</div><h3>Deliveries &amp; logistics</h3><p>Give couriers a precise doorstep instead of a vague landmark.</p></div>
-    <div class="ucard rv" style="--d:.08s"><div class="em">02</div><h3>Field teams</h3><p>Log survey points and site visits as short, shareable codes.</p></div>
-    <div class="ucard rv" style="--d:.16s"><div class="em">03</div><h3>Emergency response</h3><p>Communicate a location by voice in seconds, with no map in sight.</p></div>
-    <div class="ucard rv" style="--d:.24s"><div class="em">04</div><h3>Everyday places</h3><p>Keep a personal list of favourite spots, homes and meeting points.</p></div>
+<section class="sec" id="how"><div class="wrap">
+  <div class="center"><h2 class="h2 rv">Three steps.<br>One code.</h2></div>
+  <div class="steps">
+    <div class="step rv"><div class="n">1</div><h3>Pick a place.</h3><p>Click the map, or enter a latitude and longitude.</p></div>
+    <div class="step rv" style="--d:.1s"><div class="n">2</div><h3>Get the DIGIPIN.</h3><p>A 10-character code, derived directly from the coordinates.</p></div>
+    <div class="step rv" style="--d:.2s"><div class="n">3</div><h3>Save and share.</h3><p>Copy it, show a QR, or add it to your pinned list.</p></div>
+  </div>
+  <div class="anat rv" id="anat"><div class="code" id="anatCode" aria-label="Example DIGIPIN 39J-42C-92M5"></div>
+    <p>Each code identifies a 4m × 4m unit of India. It works alongside your PIN code, not in place of it.</p></div>
+</div></section>
+
+<section class="sec gray" id="privacy"><div class="wrap">
+  <div class="priv"><h2 class="h2 rv">Your places stay yours.</h2><p class="lede rv" style="--d:.08s">No account. No sign-up. Your saved pins stay on your device.</p></div>
+  <div class="plist">
+    <div class="pc rv"><h3>Stored locally.</h3><p>On the web version, pins live in your browser, not on a server.</p></div>
+    <div class="pc rv" style="--d:.08s"><h3>Easy to back up.</h3><p>Export your saved pins as JSON whenever you like.</p></div>
+    <div class="pc rv" style="--d:.16s"><h3>Clear trade-offs.</h3><p>Clearing browser data removes saved pins, so export a backup regularly.</p></div>
   </div>
 </div></section>
 
-<section class="s" id="privacy"><div class="wrap priv">
-  <div class="pvis rv zoom" aria-hidden="true"><div class="ring"></div><div class="ring r2"></div><div class="core"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div></div>
-  <div>
-    <div class="eyebrow rv">Private by design</div><h2 class="rv" style="--d:.05s;font-size:clamp(32px,4.4vw,48px)">Your places stay on your device</h2>
-    <ul class="ticks">
-      <li class="rv" style="--d:.1s"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span><b>Stored locally.</b> On the web version, pins live in your browser, not on a server.</span></li>
-      <li class="rv" style="--d:.18s"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span><b>Back up anytime.</b> Export your saved pins as JSON whenever you like.</span></li>
-      <li class="rv" style="--d:.26s"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span><b>Clear about the trade-off.</b> Clearing browser data removes saved pins, so a Storage Notice and regular exports keep you covered.</span></li>
-    </ul>
+<section class="sec" id="faq"><div class="wrap"><div class="faq">
+  <h2 class="h2 rv">Questions?</h2>
+  <div class="rv">
+    <details><summary>What is a DIGIPIN?</summary><p>A 10-character alphanumeric code that identifies a 4m × 4m unit of India, derived directly from its latitude and longitude.</p></details>
+    <details><summary>Does it replace my PIN code?</summary><p>No. The two coexist. DIGIPIN adds a precise, offline-computable location layer on top of the postal PIN code.</p></details>
+    <details><summary>Where are my saved pins stored?</summary><p>Locally on your device. In the web version that means your browser, so clearing browser data deletes them. Export a backup regularly.</p></details>
+    <details><summary>Can I convert coordinates I already have?</summary><p>Yes. Open the menu, choose Convert coordinates, and enter a latitude and longitude.</p></details>
+    <details><summary>Do I need an account?</summary><p>No. Open the app and start dropping pins.</p></details>
   </div>
-</div></section>
-
-<section class="s faq" id="faq"><div class="wrap">
-  <div class="head"><div class="eyebrow rv">FAQ</div><h2 class="rv" style="--d:.05s">Questions, answered</h2></div>
-  <div class="rv"><details open><summary>What is a DIGIPIN?</summary><p>A 10-character alphanumeric code that identifies a 4m × 4m unit of India's territory, derived directly from its latitude and longitude.</p></details>
-  <details><summary>Does it replace my PIN code?</summary><p>No. The two systems coexist — DIGIPIN adds a precise, offline-computable location layer on top of the existing postal PIN code.</p></details>
-  <details><summary>Where are my saved pins stored?</summary><p>Locally in your browser. Clearing browser data or low device storage can delete them, so we recommend exporting a backup regularly.</p></details>
-  <details><summary>Can I convert coordinates I already have?</summary><p>Yes. Use "Convert Coordinates to DIGIPIN" in the app menu and enter a latitude and longitude.</p></details>
-  <details><summary>Does the app need an account?</summary><p>No account or sign-up is needed. Open it and start dropping pins.</p></details></div>
-</div></section>
+</div></div></section>
 
 <section class="final"><div class="wrap">
-  <h2 class="rv">Give every place a <em>code.</em></h2>
-  <p class="lead rv" style="--d:.08s">Open Digipin Manager and drop your first pin in seconds.</p>
-  <div class="cta-row rv" style="--d:.16s">
-    <a class="btn store" href="https://apps.apple.com/us/app/tempbox/id6749537602" rel="noopener"><svg width="20" height="22" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span class="store-t"><small>Download on the</small>App Store</span></a>
-    <a class="btn" href="app/">Use the web version →</a>
+  <h2 class="h2 rv">Give every place a code.</h2>
+  <div class="btns rv" style="--d:.1s">
+    <a class="btn fill" href="https://apps.apple.com/in/app/digipin-manager/id6749537602" rel="noopener"><svg width="16" height="19" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>Download on the App Store</a>
+    <a class="btn line" href="app/">Use the web version</a>
   </div>
 </div></section>
-<footer><div class="wrap f-in"><span>© 2026 Digipin Manager · v1.0.0</span><nav aria-label="Footer"><a href="#features">Features</a><a href="#how">How it works</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a></nav></div></footer>
+<footer><div class="wrap f-in"><span>© 2026 Digipin Manager</span><nav aria-label="Footer"><a href="#features">Features</a><a href="#how">How it works</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a></nav></div></footer>
 
 </body>
 </html>

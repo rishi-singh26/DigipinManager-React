@@ -1,5 +1,5 @@
 import { useId, useMemo, useState, type ClipboardEvent, type FormEvent, type ReactNode } from 'react'
-import { ArrowRight, Copy, Hash, LoaderCircle, LocateFixed, MapPin, TriangleAlert } from 'lucide-react'
+import { Copy, LoaderCircle, LocateFixed, TriangleAlert } from 'lucide-react'
 import { Modal, ModalClose } from '@/components/ui/modal'
 import { Button } from '@/components/ui/button'
 import { useSelection } from '@/context/selection'
@@ -35,14 +35,14 @@ function Field({ id, label, hint, error, children }: { id: string; label: string
   return (
     <div>
       <div className="mb-1.5 flex items-baseline justify-between">
-        <label htmlFor={id} className="text-[9.5px] uppercase tracking-[0.1em] text-dim">
+        <label htmlFor={id} className="text-xs text-muted">
           {label}
         </label>
-        {hint && <span className="text-[10.5px] text-dim">{hint}</span>}
+        {hint && <span className="text-xs text-muted">{hint}</span>}
       </div>
       {children}
       {error && (
-        <p id={`${id}-err`} className="mt-1.5 text-[11.5px] text-danger">
+        <p id={`${id}-err`} className="mt-1.5 text-xs text-danger">
           {error}
         </p>
       )}
@@ -51,7 +51,7 @@ function Field({ id, label, hint, error, children }: { id: string; label: string
 }
 
 const inputCls =
-  'h-10 w-full rounded-md border bg-bg px-3 text-[13px] text-fg outline-none transition-colors placeholder:text-dim focus:border-accent focus-visible:outline-none aria-[invalid=true]:border-danger'
+  'h-11 w-full rounded-[10px] border-0 bg-fill px-3.5 text-base text-fg outline-none focus:shadow-[0_0_0_3px_var(--sel)] focus-visible:outline-none aria-[invalid=true]:shadow-[0_0_0_1px_var(--danger)]'
 
 function ConvertForm({ onDone }: { onDone: () => void }) {
   const { select } = useSelection()
@@ -136,7 +136,7 @@ function ConvertForm({ onDone }: { onDone: () => void }) {
     } else setPin(EXAMPLE.pin)
   }
 
-  const tab = (m: Mode, Icon: typeof Hash, text: string) => (
+  const tab = (m: Mode, text: string) => (
     <button
       type="button"
       role="tab"
@@ -145,11 +145,10 @@ function ConvertForm({ onDone }: { onDone: () => void }) {
       aria-controls={`${uid}-panel`}
       onClick={() => switchMode(m)}
       className={cn(
-        'flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-sm px-2 py-2 text-[12px] font-medium transition-colors',
-        mode === m ? 'bg-bg text-fg shadow-sm' : 'text-muted hover:text-fg',
+        'h-7 flex-1 whitespace-nowrap rounded-[7px] px-3 text-xs',
+        mode === m && 'bg-card font-semibold shadow-[0_1px_3px_rgba(0,0,0,0.15)]',
       )}
     >
-      <Icon size={14} className={mode === m ? 'text-accent' : undefined} />
       {text}
     </button>
   )
@@ -161,9 +160,9 @@ function ConvertForm({ onDone }: { onDone: () => void }) {
 
   return (
     <form onSubmit={submit} noValidate className="space-y-4">
-      <div role="tablist" aria-label="Conversion direction" className="flex gap-1 rounded-md bg-bg3 p-1">
-        {tab('coords', MapPin, 'To DIGIPIN')}
-        {tab('pin', Hash, 'From DIGIPIN')}
+      <div role="tablist" aria-label="Conversion direction" className="flex rounded-[9px] bg-fill p-0.5 text-fg">
+        {tab('coords', 'To DIGIPIN')}
+        {tab('pin', 'From DIGIPIN')}
       </div>
 
       <div role="tabpanel" id={`${uid}-panel`} aria-labelledby={`${uid}-tab-${mode}`} className="space-y-3.5">
@@ -200,25 +199,25 @@ function ConvertForm({ onDone }: { onDone: () => void }) {
                 />
               </Field>
             </div>
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11.5px]">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs">
               <button
                 type="button"
                 onClick={useMyLocation}
                 disabled={locating}
-                className="inline-flex items-center gap-1.5 text-accent hover:text-accent-light disabled:opacity-60"
+                className="inline-flex items-center gap-1.5 text-accent hover:underline disabled:opacity-60"
               >
                 {locating ? <LoaderCircle size={13} className="animate-spin" /> : <LocateFixed size={13} />}
                 Use my location
               </button>
-              <span className="text-dim">Tip: paste “lat, lng” into a box</span>
+              <span className="text-muted">Tip: paste “lat, lng” into a box</span>
             </div>
-            {locError && <p className="text-[11.5px] text-danger">{locError}</p>}
+            {locError && <p className="text-xs text-danger">{locError}</p>}
           </>
         ) : (
           <Field id={`${uid}-pin`} label="DIGIPIN" hint="10 characters">
             <input
               id={`${uid}-pin`}
-              className={cn(inputCls, 'font-mono text-[15px] uppercase tracking-wider')}
+              className={cn(inputCls, 'font-mono uppercase tracking-wider')}
               placeholder="XXX-XXX-XXXX"
               value={pin}
               autoFocus
@@ -236,9 +235,9 @@ function ConvertForm({ onDone }: { onDone: () => void }) {
 
       <div id={`${uid}-out`} aria-live="polite" className="min-h-[1.25rem]">
         {outcome.kind === 'ok' && (
-          <div className="anim-fade flex items-center gap-3 rounded-lg border bg-bg px-3.5 py-3">
+          <div className="anim-fade flex items-center gap-3 rounded-xl bg-card px-3.5 py-3 shadow-ring">
             <div className="min-w-0 flex-1">
-              <div className="text-[9.5px] uppercase tracking-[0.1em] text-dim">{mode === 'coords' ? 'DIGIPIN' : 'Cell centre'}</div>
+              <div className="text-xs text-muted">{mode === 'coords' ? 'DIGIPIN' : 'Cell centre'}</div>
               <div
                 className={cn(
                   'mt-0.5 break-all text-fg',
@@ -261,25 +260,25 @@ function ConvertForm({ onDone }: { onDone: () => void }) {
         {outcome.kind === 'error' && (
           <div
             role="alert"
-            className="anim-fade flex items-start gap-2 rounded-lg border border-danger/40 bg-danger/10 px-3 py-2.5 text-[12px] leading-snug text-danger"
+            className="anim-fade flex items-start gap-2 rounded-xl bg-danger/10 px-3 py-2.5 text-[13px] leading-snug text-danger"
           >
             <TriangleAlert size={14} className="mt-px shrink-0" />
             {outcome.message}
           </div>
         )}
         {outcome.kind === 'idle' && empty && (
-          <button type="button" onClick={fillExample} className="text-[11.5px] text-accent hover:text-accent-light">
+          <button type="button" onClick={fillExample} className="text-[13px] text-accent hover:underline">
             Try an example
           </button>
         )}
       </div>
 
-      <div className="flex justify-end gap-2.5 pt-1">
+      <div className="grid grid-cols-2 gap-2.5 pt-2.5">
         <ModalClose asChild>
-          <Button variant="secondary">Close</Button>
+          <Button variant="secondary">Cancel</Button>
         </ModalClose>
-        <Button variant="accent" type="submit" disabled={outcome.kind !== 'ok'} className="inline-flex items-center gap-1.5">
-          Show on map <ArrowRight size={14} />
+        <Button variant="primary" type="submit" disabled={outcome.kind !== 'ok'}>
+          {mode === 'coords' ? 'Convert' : 'Show on map'}
         </Button>
       </div>
     </form>
@@ -288,10 +287,7 @@ function ConvertForm({ onDone }: { onDone: () => void }) {
 
 export function ConvertDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (o: boolean) => void }) {
   return (
-    <Modal open={open} onOpenChange={onOpenChange} title="Convert to DIGIPIN" width="max-w-[420px]">
-      <p className="!mt-0 !mb-4 text-[12.5px] leading-normal">
-        Turn a latitude and longitude into its DIGIPIN, or decode a DIGIPIN back to coordinates. Results appear as you type.
-      </p>
+    <Modal open={open} onOpenChange={onOpenChange} title="Convert to DIGIPIN" className="w-[380px]">
       <ConvertForm onDone={() => onOpenChange(false)} />
     </Modal>
   )

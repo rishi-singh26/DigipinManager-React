@@ -67,35 +67,35 @@ export function SearchBox({ value, onChange, onFocus }: Props) {
     <form onSubmit={submit} role="search">
       <div className="relative">
         <label htmlFor="search" className="sr-only">
-          Search digipin
+          Search digipin, coordinates or place
         </label>
-        <Search size={14} className="pointer-events-none absolute left-[11px] top-1/2 -translate-y-1/2 text-dim" />
+        <Search size={14} className="pointer-events-none absolute left-[11px] top-1/2 -translate-y-1/2 text-muted" />
         <input
           id="search"
           value={value}
           onChange={(e) => onChange(e.target.value)}
           onFocus={onFocus}
-          placeholder="Search digipin, coordinates or place…"
+          placeholder="Search"
           autoComplete="off"
           spellCheck={false}
-          className="h-9 w-full rounded-md border bg-bg2 pl-[34px] pr-8 text-[12.5px] text-fg outline-none transition-colors focus:border-accent focus-visible:outline-none"
+          className="h-9 w-full rounded-[10px] border-0 bg-fill pl-8 pr-8 text-sm text-fg outline-none focus:shadow-[0_0_0_3px_var(--sel)] focus-visible:outline-none"
         />
         {busy ? (
-          <Loader2 size={14} className="absolute right-2.5 top-1/2 -translate-y-1/2 animate-spin text-dim" aria-label="Searching" />
+          <Loader2 size={14} className="absolute right-2.5 top-1/2 -translate-y-1/2 animate-spin text-muted" aria-label="Searching" />
         ) : (
           value && (
             <button
               type="button"
               aria-label="Clear search"
               onClick={() => onChange('')}
-              className="absolute right-2 top-1/2 -translate-y-1/2 rounded-xs p-0.5 text-dim hover:text-fg"
+              className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-0.5 text-muted hover:text-fg"
             >
               <X size={14} />
             </button>
           )
         )}
       </div>
-      {hint && <p className="mt-1.5 px-1 text-[10.5px] text-dim">{hint}</p>}
+      {hint && <p className="mt-1.5 px-1 text-xs text-muted">{hint}</p>}
     </form>
   )
 }

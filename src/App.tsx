@@ -1,5 +1,5 @@
 import { useState, type CSSProperties } from 'react'
-import { MapPinned, PanelLeft } from 'lucide-react'
+import { PanelLeft } from 'lucide-react'
 import MapView from '@/components/map-view'
 import { Sidebar } from '@/components/sidebar/sidebar'
 import { MobileSheet } from '@/components/sidebar/mobile-sheet'
@@ -19,28 +19,24 @@ export default function App() {
 
   return (
     <div className="flex h-full flex-col overflow-hidden">
-      <header className="flex h-14 min-h-14 items-center justify-between gap-2 border-b px-4">
-        {mobile ? (
-          <div className="flex min-w-0 items-center gap-2.5">
-            <div className="flex size-8 shrink-0 items-center justify-center rounded-md bg-fg text-bg">
-              <MapPinned size={16} />
-            </div>
-            <span className="truncate text-sm font-semibold">Digipin Manager</span>
-          </div>
-        ) : (
-          <Button
-            variant="icon"
-            className="text-muted"
-            title="Toggle sidebar"
-            aria-label="Toggle sidebar"
-            aria-expanded={!sidebarCollapsed}
-            aria-controls="sidebar"
-            onClick={() => setSidebarCollapsed((c) => !c)}
-          >
-            <PanelLeft size={16} />
-          </Button>
-        )}
-        <div className="flex shrink-0 items-center gap-2.5">
+      <header className="backdrop-glass z-20 grid h-[52px] min-h-[52px] grid-cols-[1fr_auto_1fr] items-center border-b bg-bar px-3.5 max-[359px]:px-1.5">
+        <div>
+          {!mobile && (
+            <Button
+              variant="toolbar"
+              className="w-[34px] px-0 text-muted"
+              title="Toggle sidebar"
+              aria-label="Toggle sidebar"
+              aria-expanded={!sidebarCollapsed}
+              aria-controls="sidebar"
+              onClick={() => setSidebarCollapsed((c) => !c)}
+            >
+              <PanelLeft size={18} />
+            </Button>
+          )}
+        </div>
+        <h1 className="m-0 whitespace-nowrap text-[15px] font-semibold tracking-[-0.02em]">Digipin Manager</h1>
+        <div className="flex items-center justify-end gap-1 max-[359px]:gap-0">
           <StorageNotice />
           <AppMenu onConvert={() => setConvertOpen(true)} onInfo={setInfo} />
         </div>

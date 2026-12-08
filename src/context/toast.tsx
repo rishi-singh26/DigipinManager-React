@@ -38,14 +38,14 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <ToastContext.Provider value={api}>
       {children}
-      <div aria-live="polite" className="pointer-events-none fixed inset-x-0 top-[68px] z-[2000] md:bottom-6 md:top-auto flex flex-col items-center gap-2 px-4">
+      <div aria-live="polite" className="pointer-events-none fixed inset-x-0 top-16 z-[2000] md:bottom-6 md:top-auto flex flex-col items-center gap-2 px-4">
         {items.map((t) => (
           <div
             key={t.id}
             role={t.kind === 'error' ? 'alert' : 'status'}
             className={cn(
-              'anim-fade max-w-md rounded-full px-4 py-2 text-[12px] shadow-lg',
-              t.kind === 'error' ? 'bg-danger text-white' : 'bg-fg text-bg',
+              'anim-fade backdrop-glass max-w-md rounded-full px-4 py-2 text-[13px] shadow-float',
+              t.kind === 'error' ? 'bg-danger text-white' : 'border bg-glass text-fg',
             )}
           >
             {t.message}

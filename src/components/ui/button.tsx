@@ -1,15 +1,16 @@
 import { forwardRef, type ButtonHTMLAttributes } from 'react'
 import { cn } from '@/lib/cn'
 
-type Variant = 'primary' | 'secondary' | 'accent' | 'danger' | 'icon' | 'text'
+type Variant = 'primary' | 'secondary' | 'danger' | 'toolbar' | 'icon'
+
+const pill = 'inline-flex h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-5 text-[15px] transition-[background-color,filter]'
 
 const variants: Record<Variant, string> = {
-  primary: 'h-9 px-4 rounded-sm bg-fg border border-fg text-bg font-semibold text-[12.5px]',
-  secondary: 'h-9 px-4 rounded-sm bg-bg border text-fg text-[12.5px] hover:bg-bg3',
-  accent: 'h-9 px-4 rounded-sm bg-accent border border-accent text-white font-semibold text-[12.5px] hover:bg-accent-light',
-  danger: 'h-9 px-4 rounded-sm bg-danger border border-danger text-white font-semibold text-[12.5px] hover:opacity-90',
-  icon: 'size-9 inline-flex items-center justify-center rounded-sm bg-bg border text-accent transition-colors hover:bg-bg3 hover:border-line-hover',
-  text: 'h-[34px] px-3.5 rounded-sm bg-bg2 border text-muted text-[12px] hover:bg-bg3 hover:text-fg transition-colors',
+  primary: cn(pill, 'bg-btn text-white enabled:hover:bg-btn-hover'),
+  secondary: cn(pill, 'bg-fill text-accent enabled:hover:brightness-95'),
+  danger: cn(pill, 'bg-danger text-white enabled:hover:brightness-95'),
+  toolbar: 'inline-flex h-[34px] min-w-[34px] items-center justify-center rounded-lg px-3 text-[13px] transition-colors hover:bg-fill',
+  icon: 'inline-flex size-[34px] shrink-0 items-center justify-center rounded-lg bg-fill text-accent hover:brightness-95',
 }
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {

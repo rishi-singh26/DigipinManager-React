@@ -27,8 +27,8 @@ export default defineConfig({
         scope: `${base}app/`,
         display: 'standalone',
         orientation: 'any',
-        background_color: '#111114',
-        theme_color: '#111114',
+        background_color: '#ffffff',
+        theme_color: '#ffffff',
         categories: ['navigation', 'utilities'],
         icons: [
           { src: 'pwa-192.png', sizes: '192x192', type: 'image/png' },

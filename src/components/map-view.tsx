@@ -1,7 +1,7 @@
 import { memo, useEffect, useState } from 'react'
 import L from 'leaflet'
 import { MapContainer, Marker, TileLayer, ZoomControl, useMap, useMapEvents } from 'react-leaflet'
-import { Maximize2, Minimize2 } from 'lucide-react'
+import { Maximize, Minimize } from 'lucide-react'
 import { useTheme } from '@/context/theme'
 import { usePins } from '@/context/pins'
 import { useSelection } from '@/context/selection'
@@ -19,15 +19,15 @@ const ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright">Op
 // Leaflet's bundled marker images do not resolve under Vite, so markers are inline-SVG divIcons.
 const savedIcon = L.divIcon({
   className: 'dp-marker',
-  html: '<div style="width:10px;height:10px;border-radius:50%;background:var(--accent);border:1.5px solid var(--bg);box-shadow:0 0 0 1px var(--border-hover)"></div>',
+  html: '<div style="width:10px;height:10px;border-radius:50%;background:var(--accent);box-sizing:border-box;border:2px solid var(--bg);box-shadow:0 0 0 1px var(--line)"></div>',
   iconSize: [10, 10],
   iconAnchor: [5, 5],
 })
 const selectedIcon = L.divIcon({
   className: 'dp-marker',
-  html: '<svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M13 1C7.5 1 3 5.4 3 10.8C3 17.5 13 25 13 25C13 25 23 17.5 23 10.8C23 5.4 18.5 1 13 1Z" fill="var(--accent)" stroke="var(--bg)" stroke-width="1.5"/><circle cx="13" cy="10.5" r="3.6" fill="var(--bg)"/></svg>',
-  iconSize: [26, 26],
-  iconAnchor: [13, 25],
+  html: '<svg width="30" height="30" viewBox="0 0 26 26" fill="none" style="display:block;filter:drop-shadow(0 3px 5px rgba(0,0,0,.25))"><path d="M13 1C7.5 1 3 5.4 3 10.8C3 17.5 13 25 13 25C13 25 23 17.5 23 10.8C23 5.4 18.5 1 13 1Z" fill="#0071e3" stroke="#fff" stroke-width="1.5"/><circle cx="13" cy="10.5" r="3.6" fill="#fff"/></svg>',
+  iconSize: [30, 30],
+  iconAnchor: [15, 29],
 })
 
 function MapEvents() {
@@ -94,13 +94,13 @@ function FullscreenButton() {
     const op = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()
     op.catch(() => {})
   }
-  const Icon = full ? Minimize2 : Maximize2
+  const Icon = full ? Minimize : Maximize
   return (
     <button
       onClick={toggle}
       title={full ? 'Exit fullscreen' : 'Fullscreen'}
       aria-label={full ? 'Exit fullscreen' : 'Fullscreen'}
-      className="absolute right-4 top-4 z-[1000] flex size-9 items-center justify-center rounded-sm border bg-bg2 text-muted hover:bg-bg3 hover:text-fg"
+      className="backdrop-glass absolute right-4 top-3 z-[1000] flex size-9 items-center justify-center rounded-full bg-glass text-muted shadow-ring hover:text-fg"
     >
       <Icon size={14} />
     </button>
@@ -118,7 +118,7 @@ function MapView() {
         <MapEvents />
         <Markers />
       </MapContainer>
-      <div className="pointer-events-none absolute left-4 top-4 z-[1000] rounded-full border bg-bg2 px-3 py-1.5 text-[10.5px] tracking-wide text-dim">
+      <div className="backdrop-glass pointer-events-none absolute left-4 top-4 z-[1000] rounded-full bg-glass px-3.5 py-2 text-[13px] text-muted shadow-ring">
         Click anywhere to drop a pin
       </div>
       <FullscreenButton />
