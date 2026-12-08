@@ -8,7 +8,7 @@ export const MenuTrigger = Dropdown.Trigger
 export const MenuRadioGroup = Dropdown.RadioGroup
 
 const item =
-  'flex h-[34px] cursor-pointer select-none items-center justify-between gap-2 rounded-lg px-2.5 text-[13px] outline-none transition-colors data-[highlighted]:bg-fill data-[disabled]:cursor-default data-[disabled]:opacity-50'
+  'flex h-[34px] cursor-pointer select-none items-center gap-2 rounded-lg px-2.5 text-[13px] outline-none transition-colors data-[highlighted]:bg-fill data-[disabled]:cursor-default data-[disabled]:opacity-50'
 
 export function MenuContent({ className, align = 'end', sideOffset = 6, ...props }: ComponentPropsWithoutRef<typeof Dropdown.Content>) {
   return (
@@ -34,8 +34,8 @@ export function MenuItem({ className, danger, ...props }: ComponentPropsWithoutR
 export function MenuRadioItem({ children, ...props }: ComponentPropsWithoutRef<typeof Dropdown.RadioItem>) {
   return (
     <Dropdown.RadioItem className={item} {...props}>
-      <span>{children}</span>
-      <Dropdown.ItemIndicator>
+      {children}
+      <Dropdown.ItemIndicator className="ml-auto">
         <Check size={14} strokeWidth={2.4} className="text-accent" />
       </Dropdown.ItemIndicator>
     </Dropdown.RadioItem>

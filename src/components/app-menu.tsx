@@ -1,5 +1,8 @@
 import { useRef } from 'react'
-import { Ellipsis } from 'lucide-react'
+import {
+  BookOpenText, CircleHelp, ClipboardList, Code, Download, Ellipsis, Handshake, MessageSquareText,
+  Moon, RefreshCcw, Scale, Share, ShieldUser, Sun, SunMoon,
+} from 'lucide-react'
 import { Menu, MenuContent, MenuItem, MenuLabel, MenuRadioGroup, MenuRadioItem, MenuSeparator, MenuTrigger } from '@/components/ui/menu'
 import { Button } from '@/components/ui/button'
 import { LICENSE_URL, REPO_URL, type InfoKey } from '@/components/dialogs/info-dialog'
@@ -13,10 +16,10 @@ interface Props {
   onInfo: (key: InfoKey) => void
 }
 
-const THEMES: Array<{ id: Theme; label: string }> = [
-  { id: 'light', label: 'Light' },
-  { id: 'dark', label: 'Dark' },
-  { id: 'system', label: 'System' },
+const THEMES: Array<{ id: Theme; label: string; Icon: typeof Sun }> = [
+  { id: 'light', label: 'Light', Icon: Sun },
+  { id: 'dark', label: 'Dark', Icon: Moon },
+  { id: 'system', label: 'System', Icon: SunMoon },
 ]
 
 const MAX_IMPORT_BYTES = 5 * 1024 * 1024
@@ -79,27 +82,27 @@ export function AppMenu({ onConvert, onInfo }: Props) {
         <MenuContent className="w-[264px]">
           <MenuLabel>Appearance</MenuLabel>
           <MenuRadioGroup value={theme} onValueChange={(v) => setTheme(v as Theme)}>
-            {THEMES.map(({ id, label }) => (
+            {THEMES.map(({ id, label, Icon }) => (
               <MenuRadioItem key={id} value={id}>
-                {label}
+                <Icon size={14} /> {label}
               </MenuRadioItem>
             ))}
           </MenuRadioGroup>
           <MenuSeparator />
-          <MenuItem onSelect={onConvert}>Convert coordinates…</MenuItem>
-          <MenuItem onSelect={exportPins}>Export pinned locations</MenuItem>
-          <MenuItem onSelect={() => fileInput.current?.click()}>Import pinned locations…</MenuItem>
+          <MenuItem onSelect={onConvert}><RefreshCcw size={14} /> Convert coordinates…</MenuItem>
+          <MenuItem onSelect={exportPins}><Share size={14} /> Export pinned locations</MenuItem>
+          <MenuItem onSelect={() => fileInput.current?.click()}><Download size={14} /> Import pinned locations…</MenuItem>
           <MenuSeparator />
-          <MenuItem onSelect={() => onInfo('how')}>How DIGIPIN works</MenuItem>
-          <MenuItem onSelect={() => onInfo('learn')}>Learn more</MenuItem>
-          <MenuItem onSelect={() => onInfo('help')}>Help, feedback and support</MenuItem>
+          <MenuItem onSelect={() => onInfo('how')}><CircleHelp size={14} /> How DIGIPIN works</MenuItem>
+          <MenuItem onSelect={() => onInfo('learn')}><BookOpenText size={14} /> Learn more</MenuItem>
+          <MenuItem onSelect={() => onInfo('help')}><MessageSquareText size={14} /> Help, feedback and support</MenuItem>
           <MenuSeparator />
-          <MenuItem onSelect={() => onInfo('privacy')}>Privacy Policy</MenuItem>
-          <MenuItem onSelect={() => onInfo('terms')}>Terms of Service</MenuItem>
-          <MenuItem onSelect={() => onInfo('ack')}>Acknowledgements</MenuItem>
+          <MenuItem onSelect={() => onInfo('privacy')}><ShieldUser size={14} /> Privacy Policy</MenuItem>
+          <MenuItem onSelect={() => onInfo('terms')}><Handshake size={14} /> Terms of Service</MenuItem>
+          <MenuItem onSelect={() => onInfo('ack')}><ClipboardList size={14} /> Acknowledgements</MenuItem>
           <MenuSeparator />
-          <MenuItem onSelect={() => link(REPO_URL)}>Open source code</MenuItem>
-          <MenuItem onSelect={() => link(LICENSE_URL)}>MIT License</MenuItem>
+          <MenuItem onSelect={() => link(REPO_URL)}><Code size={14} /> Open source code</MenuItem>
+          <MenuItem onSelect={() => link(LICENSE_URL)}><Scale size={14} /> MIT License</MenuItem>
         </MenuContent>
       </Menu>
     </>
