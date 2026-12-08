@@ -13,6 +13,9 @@ export interface AppleMapMarker {
   enabled?: boolean
 }
 
+/** 'satellite' is imagery with roads and place names, which MapKit calls hybrid. */
+export type AppleMapType = 'standard' | 'satellite'
+
 export interface AppleMapProps {
   center: { lat: number; lng: number }
   /** Meters from the camera to the ground. */
@@ -21,6 +24,7 @@ export interface AppleMapProps {
   /** Must give the map an explicit height. */
   className?: string
   colorScheme?: 'light' | 'dark'
+  mapType?: AppleMapType
   /** Pixels covered at the bottom (e.g. by a sheet); MapKit keeps its controls and logo above them. */
   bottomInset?: number
   /** Read once, when the map is created. */
@@ -44,6 +48,7 @@ export function AppleMap({
   markers = NO_MARKERS,
   className = 'h-80 w-full',
   colorScheme = 'light',
+  mapType = 'standard',
   bottomInset = 0,
   options,
   onMapClick,
@@ -113,6 +118,12 @@ export function AppleMap({
     const { mapkit, map } = handleRef.current
     map.colorScheme = colorScheme === 'dark' ? mapkit.ColorScheme.Dark : mapkit.ColorScheme.Light
   }, [ready, colorScheme])
+
+  useEffect(() => {
+    if (!ready || !handleRef.current) return
+    const { mapkit, map } = handleRef.current
+    map.mapType = mapType === 'satellite' ? mapkit.MapType.Hybrid : mapkit.MapType.Standard
+  }, [ready, mapType])
 
   useEffect(() => {
     if (!ready || !handleRef.current) return

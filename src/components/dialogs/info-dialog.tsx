@@ -58,7 +58,7 @@ const CONTENT: Record<InfoKey, { title: string; body: ReactNode; wide?: boolean 
           <li>The map comes from Apple Maps. Apple receives the map area you view, plus your IP address.</li>
           <li>Address lookups and place searches go to OpenStreetMap Nominatim. They receive the coordinates you click on, or the text you search for.</li>
         </ul>
-        <p>Your theme choice and whether you have seen the storage notice are kept in localStorage. No analytics or advertising trackers are used.</p>
+        <p>Your theme and map type choices, and whether you have seen the storage notice, are kept in localStorage. No analytics or advertising trackers are used.</p>
       </>
     ),
   },

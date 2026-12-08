@@ -1,9 +1,10 @@
 import { memo, useCallback, useEffect, useMemo, useState } from 'react'
-import { Maximize, Minimize } from 'lucide-react'
+import { Map as MapIcon, Maximize, Minimize, Satellite } from 'lucide-react'
 import { AppleMap, type AppleMapMarker } from '@/components/apple-map'
 import { useTheme } from '@/context/theme'
 import { usePins } from '@/context/pins'
 import { useSelection } from '@/context/selection'
+import { useMapType } from '@/hooks/use-map-type'
 
 // Area around India Gate, as in the original app.
 const CENTER = { lat: 28.612896, lng: 77.229519 }
@@ -13,6 +14,8 @@ const INITIAL_CAMERA_DISTANCE = 5_000
 const MAP_OPTIONS = { showsMapTypeControl: false, isRotationEnabled: false }
 
 const SELECTED_ID = 'selected'
+
+const CONTROL_CLASS = 'backdrop-glass flex size-9 items-center justify-center rounded-full bg-glass text-muted shadow-ring hover:text-fg'
 
 function FullscreenButton() {
   const [full, setFull] = useState(() => !!document.fullscreenElement)
@@ -33,7 +36,7 @@ function FullscreenButton() {
       onClick={toggle}
       title={full ? 'Exit fullscreen' : 'Fullscreen'}
       aria-label={full ? 'Exit fullscreen' : 'Fullscreen'}
-      className="backdrop-glass absolute right-4 top-3 z-[1000] flex size-9 items-center justify-center rounded-full bg-glass text-muted shadow-ring hover:text-fg"
+      className={CONTROL_CLASS}
     >
       <Icon size={14} />
     </button>
@@ -44,6 +47,10 @@ function MapView({ bottomInset }: { bottomInset: number }) {
   const { isDark } = useTheme()
   const { pins } = usePins()
   const { selection, select, setMap } = useSelection()
+  const [mapType, setMapType] = useMapType()
+  const satellite = mapType === 'satellite'
+  const MapTypeIcon = satellite ? MapIcon : Satellite
+  const mapTypeLabel = satellite ? 'Show standard map' : 'Show satellite map'
   const latitude = selection?.latitude
   const longitude = selection?.longitude
 
@@ -78,6 +85,7 @@ function MapView({ bottomInset }: { bottomInset: number }) {
         cameraDistance={INITIAL_CAMERA_DISTANCE}
         markers={markers}
         colorScheme={isDark ? 'dark' : 'light'}
+        mapType={mapType}
         bottomInset={bottomInset}
         options={MAP_OPTIONS}
         onMapClick={onMapClick}
@@ -87,7 +95,12 @@ function MapView({ bottomInset }: { bottomInset: number }) {
       <div className="backdrop-glass pointer-events-none absolute left-4 top-4 z-[1000] rounded-full bg-glass px-3.5 py-2 text-[13px] text-muted shadow-ring">
         Click anywhere to drop a pin
       </div>
-      <FullscreenButton />
+      <div className="absolute right-4 top-3 z-[1000] flex gap-2">
+        <button onClick={() => setMapType(satellite ? 'standard' : 'satellite')} title={mapTypeLabel} aria-label={mapTypeLabel} className={CONTROL_CLASS}>
+          <MapTypeIcon size={14} />
+        </button>
+        <FullscreenButton />
+      </div>
     </div>
   )
 }
