@@ -1,7 +1,6 @@
 import './landing.css'
-import L from 'leaflet'
 import { encodeDigipin } from '@/lib/digipin'
-import { createMap, dotIcon, pinIcon } from './maps'
+import { createMap } from './maps'
 
 const $ = <T extends Element = HTMLElement>(s: string) => document.querySelector<T>(s)!
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -46,43 +45,52 @@ const MOCK_PLACES: [number, number][] = [
   [28.600234, 77.227264], // Khan Market
 ]
 const MOCK_SELECTED: [number, number] = [28.620054, 77.225442] // the code shown in the selection card
-const mockMap = createMap($('#mockMap'), {
-  zoomControl: false,
-  dragging: false,
-  touchZoom: false,
-  scrollWheelZoom: false,
-  doubleClickZoom: false,
-  boxZoom: false,
-  keyboard: false,
+createMap($('#mockMap'), { isScrollEnabled: false, isZoomEnabled: false, showsZoomControl: false }).then((handle) => {
+  if (!handle) return
+  const { mapkit, map } = handle
+  const marker = ([lat, lng]: [number, number], color: string, animates = false) =>
+    new mapkit.MarkerAnnotation(new mapkit.Coordinate(lat, lng), {
+      color,
+      animates,
+      enabled: false,
+      displayPriority: mapkit.AnnotationDisplayPriority.Required,
+    })
+  map.showItems(
+    [...MOCK_PLACES.map((p) => marker(p, '#8e8e93')), marker(MOCK_SELECTED, '#0071e3', !reduce)],
+    { animate: false, padding: new mapkit.Padding(60, 60, 40, 60) },
+  )
 })
-mockMap.fitBounds(L.latLngBounds([...MOCK_PLACES, MOCK_SELECTED]), { padding: [60, 60], maxZoom: 15 })
-MOCK_PLACES.forEach((p) => L.marker(p, { icon: dotIcon, interactive: false, keyboard: false }).addTo(mockMap))
-L.marker(MOCK_SELECTED, { icon: pinIcon({ animated: !reduce }), interactive: false, keyboard: false }).addTo(mockMap)
 
 // Live demo: clicking drops a pin and shows its DIGIPIN from the app's encoder. Always dark, like its section.
 const dcode = $('#dcode')
 const dcoord = $('#dcoord')
-const demoMap = createMap(
-  $('#dmap'),
-  {
-    center: MOCK_SELECTED,
-    zoom: 14,
-    zoomControl: false, // added top right below, clear of the hint
-    scrollWheelZoom: false, // don't hijack page scrolling
-    dragging: !L.Browser.mobile,
-  },
-  { alwaysDark: true },
-)
-L.control.zoom({ position: 'topright' }).addTo(demoMap)
-const demoPin = L.marker(demoMap.getCenter(), { icon: pinIcon({ fill: '#2997ff', ink: '#1d1d1f' }), keyboard: false }).addTo(demoMap)
-function place(ll: L.LatLng) {
-  const { lat, lng } = demoMap.wrapLatLng(ll)
-  demoPin.setLatLng(ll)
+function showCode(lat: number, lng: number) {
   dcode.textContent = encodeDigipin(lat, lng) ?? 'Outside India'
   dcoord.textContent = `${lat.toFixed(6)}, ${lng.toFixed(6)}`
 }
-demoMap.on('click', (e: L.LeafletMouseEvent) => place(e.latlng))
-place(demoMap.getCenter())
+showCode(...MOCK_SELECTED) // the panel works even before (or without) the map
+
+const demo = $('#dmapCanvas')
+// Don't hijack page scrolling: keep wheel events from reaching the map (pinch, sent as ctrl+wheel, still zooms).
+demo.addEventListener('wheel', (e) => !e.ctrlKey && e.stopPropagation(), { capture: true })
+createMap(
+  demo,
+  { isScrollEnabled: !window.matchMedia('(pointer: coarse)').matches }, // touch swipes should scroll the page
+  { alwaysDark: true },
+).then((handle) => {
+  if (!handle) return
+  const { mapkit, map } = handle
+  const start = new mapkit.Coordinate(...MOCK_SELECTED)
+  map.center = start
+  map.cameraDistance = 3_500
+  const pin = new mapkit.MarkerAnnotation(start, { color: '#2997ff', enabled: false })
+  map.addAnnotation(pin)
+  map.addEventListener('single-tap', (e) => {
+    const c = map.convertPointOnPageToCoordinate((e as Event & { pointOnPage: DOMPoint }).pointOnPage)
+    pin.coordinate = c
+    showCode(c.latitude, c.longitude)
+  })
+})
 
 const copyBtn = $('#dcopy')
 copyBtn.addEventListener('click', () => {

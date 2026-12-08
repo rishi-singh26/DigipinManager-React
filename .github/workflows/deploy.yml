@@ -27,9 +27,15 @@ jobs:
 
       - run: npm ci
 
+      - name: Check MapKit token
+        run: test -n "$VITE_MAPKIT_TOKEN" || { echo "::error::Add the VITE_MAPKIT_TOKEN repository secret"; exit 1; }
+        env:
+          VITE_MAPKIT_TOKEN: ${{ secrets.VITE_MAPKIT_TOKEN }}
+
       - name: Build
         run: npm run build
         env:
+          VITE_MAPKIT_TOKEN: ${{ secrets.VITE_MAPKIT_TOKEN }}
           # Served from the custom domain root (digipin.rishisingh.in).
           # Use /${{ github.event.repository.name }}/ if serving from <user>.github.io/<repo>/.
           BASE_PATH: /

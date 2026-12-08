@@ -46,7 +46,7 @@ export function SearchBox({ value, onChange, onFocus }: Props) {
     try {
       const place = await searchPlace(intent.query, ctrl.signal)
       if (!place) toast.show(`No place found for “${intent.query}” in India`, 'error')
-      else select(place.latitude, place.longitude, { flyTo: true, zoom: 17, address: place.label, reveal: 'peek' })
+      else select(place.latitude, place.longitude, { flyTo: true, spanMeters: 800, address: place.label, reveal: 'peek' })
     } catch (err) {
       if (!isAbortError(err)) toast.show('Place search failed. Check your connection and try again.', 'error')
     } finally {

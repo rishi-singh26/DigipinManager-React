@@ -1,7 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import type { Map as LeafletMap } from 'leaflet'
+import type { AppleMapHandle } from '@/components/apple-map'
 import { encodeDigipin } from '@/lib/digipin'
 import { isAbortError, reverseGeocode } from '@/lib/geocoding'
+import { flyTo, panIntoView } from '@/lib/map-camera'
 import { HALF_FRACTION } from '@/lib/sheet-math'
 import { useToast } from './toast'
 import { useSheet, type Reveal } from './sheet'
@@ -21,7 +22,8 @@ export interface SelectOptions {
   address?: string
   /** Fly the map to the point. */
   flyTo?: boolean
-  zoom?: number
+  /** Ground distance in meters to show around the point when flying. */
+  spanMeters?: number
   /** Mobile only: move the bottom sheet. 'half' also pans the point clear of the rising sheet. */
   reveal?: Reveal
 }
@@ -31,26 +33,33 @@ interface SelectionState {
   /** Returns false (and shows a message) when the point is outside DIGIPIN's area. */
   select: (lat: number, lng: number, opts?: SelectOptions) => boolean
   clear: () => void
-  map: LeafletMap | null
-  setMap: (m: LeafletMap | null) => void
+  setMap: (m: AppleMapHandle | null) => void
 }
 
 const SelectionContext = createContext<SelectionState | null>(null)
 const GEOCODE_DEBOUNCE_MS = 400
-export const DETAIL_ZOOM = 19
+const DETAIL_SPAN_METERS = 200
+const SHEET_SETTLE_MS = 100
 
 export function SelectionProvider({ children }: { children: ReactNode }) {
   const toast = useToast()
   const { reveal, mobile } = useSheet()
   const [selection, setSelection] = useState<Selection | null>(null)
-  const [map, setMap] = useState<LeafletMap | null>(null)
-  const mapRef = useRef<LeafletMap | null>(null)
+  const mapRef = useRef<AppleMapHandle | null>(null)
+  // A jump requested while MapKit is still loading, applied once the map exists.
+  const pendingFly = useRef<[lat: number, lng: number, spanMeters: number] | null>(null)
   const timer = useRef<number | undefined>(undefined)
+  const panTimer = useRef<number | undefined>(undefined)
   const abort = useRef<AbortController | null>(null)
 
-  useEffect(() => {
-    mapRef.current = map
-  }, [map])
+  const setMap = useCallback((handle: AppleMapHandle | null) => {
+    mapRef.current = handle
+    if (!handle) clearTimeout(panTimer.current) // never pan a destroyed map
+    if (handle && pendingFly.current) {
+      flyTo(handle.mapkit, handle.map, ...pendingFly.current)
+      pendingFly.current = null
+    }
+  }, [])
 
   const cancelPending = useCallback(() => {
     clearTimeout(timer.current)
@@ -59,6 +68,7 @@ export function SelectionProvider({ children }: { children: ReactNode }) {
   }, [])
 
   useEffect(() => cancelPending, [cancelPending])
+  useEffect(() => () => clearTimeout(panTimer.current), [])
 
   const select = useCallback<SelectionState['select']>(
     (latitude, longitude, opts = {}) => {
@@ -79,15 +89,23 @@ export function SelectionProvider({ children }: { children: ReactNode }) {
       })
 
       reveal(opts.reveal)
-      if (mobile && opts.reveal === 'half') {
-        const m = mapRef.current
-        // Keep the point in the part of the map the half-height sheet leaves visible.
-        m?.panInside([latitude, longitude], {
-          paddingTopLeft: [16, 64],
-          paddingBottomRight: [16, Math.round(m.getSize().y * HALF_FRACTION) + 16],
-        })
+      const handle = mapRef.current
+      clearTimeout(panTimer.current)
+      if (mobile && opts.reveal === 'half' && handle) {
+        // Keep the point clear of the sheet. Wait for the sheet to report its new height as the map's padding:
+        // with a tall pin card it covers more than HALF_FRACTION.
+        panTimer.current = window.setTimeout(() => {
+          const { mapkit, map } = handle
+          if (!map.element) return
+          const covered = Math.max(map.padding.bottom, Math.round(map.element.clientHeight * HALF_FRACTION))
+          panIntoView(mapkit, map, latitude, longitude, { top: 64, right: 16, bottom: covered + 16, left: 16 })
+        }, SHEET_SETTLE_MS)
       }
-      if (opts.flyTo) mapRef.current?.flyTo([latitude, longitude], opts.zoom ?? DETAIL_ZOOM, { duration: 0.8 })
+      if (opts.flyTo) {
+        const span = opts.spanMeters ?? DETAIL_SPAN_METERS
+        if (handle) flyTo(handle.mapkit, handle.map, latitude, longitude, span)
+        else pendingFly.current = [latitude, longitude, span]
+      }
 
       if (!known) {
         timer.current = window.setTimeout(() => {
@@ -115,7 +133,7 @@ export function SelectionProvider({ children }: { children: ReactNode }) {
     setSelection(null)
   }, [cancelPending])
 
-  const value = useMemo(() => ({ selection, select, clear, map, setMap }), [selection, select, clear, map])
+  const value = useMemo(() => ({ selection, select, clear, setMap }), [selection, select, clear, setMap])
   return <SelectionContext.Provider value={value}>{children}</SelectionContext.Provider>
 }
 

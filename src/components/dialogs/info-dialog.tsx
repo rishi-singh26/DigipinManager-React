@@ -55,7 +55,7 @@ const CONTENT: Record<InfoKey, { title: string; body: ReactNode; wide?: boolean 
         <p>Digipin Manager has no account system and no server of its own. Your saved Digipins live only in your browser (IndexedDB) and are never uploaded by this app.</p>
         <p>To work, the app talks to two free third-party services directly from your browser:</p>
         <ul>
-          <li>Map tiles from OpenStreetMap. They see the map area you view, plus your IP address.</li>
+          <li>The map comes from Apple Maps. Apple receives the map area you view, plus your IP address.</li>
           <li>Address lookups and place searches go to OpenStreetMap Nominatim. They receive the coordinates you click on, or the text you search for.</li>
         </ul>
         <p>Your theme choice and whether you have seen the storage notice are kept in localStorage. No analytics or advertising trackers are used.</p>
@@ -68,7 +68,7 @@ const CONTENT: Record<InfoKey, { title: string; body: ReactNode; wide?: boolean 
       <>
         <p>Digipin Manager is provided free of charge and "as is", without warranties of any kind, under the MIT License.</p>
         <ul>
-          <li>Addresses and map data come from OpenStreetMap contributors and may be incomplete or inaccurate. Verify any location before relying on it.</li>
+          <li>Map data comes from Apple Maps and addresses from OpenStreetMap contributors; either may be incomplete or inaccurate. Verify any location before relying on it.</li>
           <li>Saved data lives in your browser and can be lost if browser data is cleared. Use Export to keep backups.</li>
           <li>Please respect the usage policies of the map and geocoding services this app uses. Do not use it for bulk or automated lookups.</li>
         </ul>
@@ -82,8 +82,8 @@ const CONTENT: Record<InfoKey, { title: string; body: ReactNode; wide?: boolean 
         <p>This app is built on the work of many open projects:</p>
         <ul>
           <li>{ext(SPEC_URL, 'DIGIPIN')} — India Post's grid addressing algorithm.</li>
-          <li>{ext('https://www.openstreetmap.org/copyright', 'OpenStreetMap')} contributors — map data, tiles and Nominatim geocoding (ODbL).</li>
-          <li>{ext('https://leafletjs.com', 'Leaflet')} and React Leaflet — interactive maps.</li>
+          <li>{ext('https://www.openstreetmap.org/copyright', 'OpenStreetMap')} contributors — addresses and place search via Nominatim (ODbL).</li>
+          <li>{ext('https://developer.apple.com/maps/', 'Apple Maps')} (MapKit JS) — interactive maps.</li>
           <li>{ext('https://www.radix-ui.com', 'Radix UI')}, {ext('https://lucide.dev', 'Lucide')}, {ext('https://tailwindcss.com', 'Tailwind CSS')}, react-qr-code.</li>
         </ul>
       </>
