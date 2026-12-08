@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import {
-  BookOpenText, CircleHelp, ClipboardList, Code, Download, Ellipsis, Handshake, MessageSquareText,
+  BookOpenText, CircleHelp, ClipboardList, Code, Download, Ellipsis, Handshake, HardDrive, MessageSquareText,
   Moon, RefreshCcw, Scale, Share, ShieldUser, Sun, SunMoon,
 } from 'lucide-react'
 import { Menu, MenuContent, MenuItem, MenuLabel, MenuRadioGroup, MenuRadioItem, MenuSeparator, MenuTrigger } from '@/components/ui/menu'
@@ -13,6 +13,7 @@ import { isoDay } from '@/lib/date'
 
 interface Props {
   onConvert: () => void
+  onStorage: () => void
   onInfo: (key: InfoKey) => void
 }
 
@@ -24,7 +25,7 @@ const THEMES: Array<{ id: Theme; label: string; Icon: typeof Sun }> = [
 
 const MAX_IMPORT_BYTES = 5 * 1024 * 1024
 
-export function AppMenu({ onConvert, onInfo }: Props) {
+export function AppMenu({ onConvert, onStorage, onInfo }: Props) {
   const { theme, setTheme } = useTheme()
   const { pins, importJson } = usePins()
   const toast = useToast()
@@ -92,6 +93,7 @@ export function AppMenu({ onConvert, onInfo }: Props) {
           <MenuItem onSelect={onConvert}><RefreshCcw size={14} /> Convert coordinates…</MenuItem>
           <MenuItem onSelect={exportPins}><Share size={14} /> Export pinned locations</MenuItem>
           <MenuItem onSelect={() => fileInput.current?.click()}><Download size={14} /> Import pinned locations…</MenuItem>
+          <MenuItem onSelect={onStorage}><HardDrive size={14} /> Data storage</MenuItem>
           <MenuSeparator />
           <MenuItem onSelect={() => onInfo('how')}><CircleHelp size={14} /> How DIGIPIN works</MenuItem>
           <MenuItem onSelect={() => onInfo('learn')}><BookOpenText size={14} /> Learn more</MenuItem>

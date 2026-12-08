@@ -15,6 +15,7 @@ export default function App() {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false) // desktop only
   const [sheetLift, setSheetLift] = useState(0) // px the mobile sheet covers; insets the map
   const [convertOpen, setConvertOpen] = useState(false)
+  const [storageOpen, setStorageOpen] = useState(false)
   const [info, setInfo] = useState<InfoKey | null>(null)
 
   return (
@@ -36,9 +37,8 @@ export default function App() {
           )}
         </div>
         <h1 className="m-0 whitespace-nowrap text-[15px] font-semibold tracking-[-0.02em]">Digipin Manager</h1>
-        <div className="flex items-center justify-end gap-1 max-[359px]:gap-0">
-          <StorageNotice />
-          <AppMenu onConvert={() => setConvertOpen(true)} onInfo={setInfo} />
+        <div className="flex items-center justify-end">
+          <AppMenu onConvert={() => setConvertOpen(true)} onStorage={() => setStorageOpen(true)} onInfo={setInfo} />
         </div>
       </header>
       <div className="relative flex min-h-0 flex-1 overflow-hidden">
@@ -48,6 +48,7 @@ export default function App() {
         </main>
         {mobile && <MobileSheet onLiftChange={setSheetLift} />}
       </div>
+      <StorageNotice requested={storageOpen} onClose={() => setStorageOpen(false)} />
       <ConvertDialog open={convertOpen} onOpenChange={setConvertOpen} />
       <InfoDialog which={info} onClose={() => setInfo(null)} />
     </div>
