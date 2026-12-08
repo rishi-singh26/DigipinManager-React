@@ -15,8 +15,6 @@ const ext = (href: string, text: string) => (
   </a>
 )
 
-const code = 'rounded-xs bg-bg4 px-1.5 py-px font-mono text-[12px] text-fg'
-
 const CONTENT: Record<InfoKey, { title: string; body: ReactNode; wide?: boolean }> = {
   how: {
     title: 'How DIGIPIN works',
@@ -24,18 +22,15 @@ const CONTENT: Record<InfoKey, { title: string; body: ReactNode; wide?: boolean 
     body: (
       <>
         <p>
-          DIGIPIN divides India's territory into uniform 4m × 4m grid units. Each unit gets a unique 10-character alphanumeric code
-          derived directly from its latitude and longitude, built from the 16 characters{' '}
-          <code className={code}>2 3 4 5 6 7 8 9 C J K L M P F T</code>.
+          DIGIPIN divides India into 4m × 4m grid units. Each unit has a unique 10-character code derived directly from its latitude
+          and longitude, using these 16 characters:
         </p>
+        <p className="rounded-xl bg-fill px-2 py-3.5 text-center font-mono tracking-[0.18em] text-fg">2 3 4 5 6 7 8 9 C J K L M P F T</p>
         <p>
           The code is computed by splitting the coverage area into a 4×4 grid ten times over, each character picking one cell, so a
           DIGIPIN can be calculated and decoded entirely offline.
         </p>
-        <p>
-          It does not replace the existing PIN code — the two systems coexist, with DIGIPIN adding a precise, offline-computable
-          location layer.
-        </p>
+        <p>It works alongside the existing PIN code, adding a precise location layer rather than replacing it.</p>
       </>
     ),
   },
@@ -99,9 +94,9 @@ const CONTENT: Record<InfoKey, { title: string; body: ReactNode; wide?: boolean 
     body: (
       <>
         <ul>
-          <li>Click anywhere on the map to get its DIGIPIN, then save it with the pin button.</li>
+          <li>Click anywhere on the map to get its DIGIPIN, then keep it with the Pin button.</li>
           <li>Type a DIGIPIN, a "lat, lng" pair, or a place name in the search box and press Enter to jump there; while typing, saved pins are filtered.</li>
-          <li>Use Export regularly to back up your saved pins, and Import to restore them.</li>
+          <li>Export your pinned locations regularly as a backup, and import the file to restore them.</li>
         </ul>
         <p>Found a bug or have an idea? {ext(ISSUES_URL, 'Open an issue on GitHub')}.</p>
       </>
@@ -117,10 +112,10 @@ export function InfoDialog({ which, onClose }: { which: InfoKey | null; onClose:
       open={entry !== null}
       onOpenChange={(o) => !o && onClose()}
       title={entry?.title ?? ''}
-      width={entry?.wide ? 'max-w-[480px]' : undefined}
+      className={entry?.wide ? 'w-[460px]' : undefined}
       footer={
         <ModalClose asChild>
-          <Button variant="primary">Got it</Button>
+          <Button variant="primary">Done</Button>
         </ModalClose>
       }
     >

@@ -33,6 +33,8 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light')
+    // The browser and installed-app chrome follows the header, including a manually chosen theme.
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isDark ? '#1c1c1e' : '#ffffff')
   }, [isDark])
 
   const setTheme = useCallback((t: Theme) => {

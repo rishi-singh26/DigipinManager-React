@@ -71,27 +71,27 @@ export function QrDialog({ pin, open, onOpenChange }: Props) {
     <Modal
       open={open}
       onOpenChange={onOpenChange}
-      title={pin}
-      width="max-w-[360px]"
-      footer={
-        <div className="flex w-full flex-wrap items-center gap-2">
-          <ModalClose asChild>
-            <Button variant="secondary" className="mr-auto">
-              Close
-            </Button>
-          </ModalClose>
-          <Button variant="primary" onClick={() => save('svg')}>
+      title={`QR code for ${pin}`}
+      hideTitle
+      className="w-[320px] p-7"
+    >
+      <div className="flex flex-col items-center gap-[18px]">
+        <div ref={box} className="w-[200px] rounded-[14px] bg-white p-3 shadow-ring" role="img" aria-label="QR code">
+          <QRCode value={pin} bgColor="#ffffff" fgColor="#000000" size={176} style={{ display: 'block', height: 'auto', width: '100%' }} />
+        </div>
+        <div className="font-mono text-[17px] font-semibold text-fg">{pin}</div>
+        <div className="grid w-full grid-cols-2 gap-2.5">
+          <Button variant="secondary" onClick={() => save('svg')}>
             Save .svg
           </Button>
-          <Button variant="primary" onClick={() => save('png')}>
+          <Button variant="secondary" onClick={() => save('png')}>
             Save .png
           </Button>
-        </div>
-      }
-    >
-      <div className="flex justify-center">
-        <div ref={box} className="w-[200px] rounded-md bg-white p-3 ring-1 ring-black/10">
-          <QRCode value={pin} bgColor="#ffffff" fgColor="#000000" size={176} style={{ height: 'auto', width: '100%' }} />
+          <ModalClose asChild>
+            <Button variant="primary" className="col-span-2">
+              Done
+            </Button>
+          </ModalClose>
         </div>
       </div>
     </Modal>

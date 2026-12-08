@@ -1,9 +1,9 @@
 import { useRef } from 'react'
 import {
-  BookOpenText, Check, CircleHelp, ClipboardList, Code, Download, EllipsisVertical, Handshake, MessageSquareText,
+  BookOpenText, CircleHelp, ClipboardList, Code, Download, Ellipsis, Handshake, MessageSquareText,
   Moon, RefreshCcw, Scale, Share, ShieldUser, Sun, SunMoon,
 } from 'lucide-react'
-import { Menu, MenuContent, MenuItem, MenuLabel, MenuSeparator, MenuTrigger } from '@/components/ui/menu'
+import { Menu, MenuContent, MenuItem, MenuLabel, MenuRadioGroup, MenuRadioItem, MenuSeparator, MenuTrigger } from '@/components/ui/menu'
 import { Button } from '@/components/ui/button'
 import { LICENSE_URL, REPO_URL, type InfoKey } from '@/components/dialogs/info-dialog'
 import { useTheme, type Theme } from '@/context/theme'
@@ -31,7 +31,7 @@ export function AppMenu({ onConvert, onInfo }: Props) {
   const fileInput = useRef<HTMLInputElement>(null)
 
   const exportPins = () => {
-    if (pins.length === 0) return toast.show('There are no saved digipins to export yet', 'error')
+    if (pins.length === 0) return toast.show('There are no pinned locations to export yet', 'error')
     const blob = new Blob([JSON.stringify(pins, null, 2)], { type: 'application/json' })
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
@@ -75,34 +75,34 @@ export function AppMenu({ onConvert, onInfo }: Props) {
       />
       <Menu>
         <MenuTrigger asChild>
-          <Button variant="icon" title="More" aria-label="More options" className="text-muted">
-            <EllipsisVertical size={16} />
+          <Button variant="toolbar" title="More" aria-label="More options" className="w-[34px] px-0 text-muted">
+            <Ellipsis size={20} />
           </Button>
         </MenuTrigger>
-        <MenuContent className="w-[250px]">
+        <MenuContent className="w-[264px]">
           <MenuLabel>Appearance</MenuLabel>
-          {THEMES.map(({ id, label, Icon }) => (
-            <MenuItem key={id} onSelect={() => setTheme(id)}>
-              <Icon size={14} /> {label} {theme === id && <Check size={14} className="ml-auto text-accent" />}
-            </MenuItem>
-          ))}
+          <MenuRadioGroup value={theme} onValueChange={(v) => setTheme(v as Theme)}>
+            {THEMES.map(({ id, label, Icon }) => (
+              <MenuRadioItem key={id} value={id}>
+                <Icon size={14} /> {label}
+              </MenuRadioItem>
+            ))}
+          </MenuRadioGroup>
           <MenuSeparator />
-          <MenuItem onSelect={onConvert}><RefreshCcw size={14} /> Convert Coordinates to DIGIPIN</MenuItem>
+          <MenuItem onSelect={onConvert}><RefreshCcw size={14} /> Convert coordinates…</MenuItem>
+          <MenuItem onSelect={exportPins}><Share size={14} /> Export pinned locations</MenuItem>
+          <MenuItem onSelect={() => fileInput.current?.click()}><Download size={14} /> Import pinned locations…</MenuItem>
           <MenuSeparator />
-          <MenuItem onSelect={() => fileInput.current?.click()}><Download size={14} /> Import saved pins</MenuItem>
-          <MenuItem onSelect={exportPins}><Share size={14} /> Export saved pins</MenuItem>
+          <MenuItem onSelect={() => onInfo('how')}><CircleHelp size={14} /> How DIGIPIN works</MenuItem>
+          <MenuItem onSelect={() => onInfo('learn')}><BookOpenText size={14} /> Learn more</MenuItem>
+          <MenuItem onSelect={() => onInfo('help')}><MessageSquareText size={14} /> Help, feedback and support</MenuItem>
           <MenuSeparator />
           <MenuItem onSelect={() => onInfo('privacy')}><ShieldUser size={14} /> Privacy Policy</MenuItem>
           <MenuItem onSelect={() => onInfo('terms')}><Handshake size={14} /> Terms of Service</MenuItem>
           <MenuItem onSelect={() => onInfo('ack')}><ClipboardList size={14} /> Acknowledgements</MenuItem>
           <MenuSeparator />
-          <MenuItem onSelect={() => onInfo('help')}><MessageSquareText size={14} /> Help, Feedback, and Support</MenuItem>
-          <MenuSeparator />
-          <MenuItem onSelect={() => link(REPO_URL)}><Code size={14} /> Open Source Code</MenuItem>
+          <MenuItem onSelect={() => link(REPO_URL)}><Code size={14} /> Open source code</MenuItem>
           <MenuItem onSelect={() => link(LICENSE_URL)}><Scale size={14} /> MIT License</MenuItem>
-          <MenuSeparator />
-          <MenuItem onSelect={() => onInfo('how')}><CircleHelp size={14} /> How DIGIPIN works?</MenuItem>
-          <MenuItem onSelect={() => onInfo('learn')}><BookOpenText size={14} /> Learn More</MenuItem>
         </MenuContent>
       </Menu>
     </>

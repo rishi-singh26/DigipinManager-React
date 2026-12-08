@@ -133,7 +133,7 @@ export function BottomSheet({ snap, onSnapChange, peek, children, onLiftChange }
     <div
       ref={rootRef}
       className={cn(
-        'absolute inset-x-0 bottom-0 z-[1500] flex flex-col rounded-t-[16px] border-t bg-bg shadow-[0_-8px_24px_rgba(0,0,0,0.18)]',
+        'absolute inset-x-0 bottom-0 z-[1500] flex flex-col rounded-t-[18px] border-t bg-side shadow-[0_-8px_24px_rgba(0,0,0,0.18)]',
         !dragging && 'transition-transform duration-300 ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none',
       )}
       style={{ height: g.height, transform: `translateY(${offset}px)`, visibility: parentH > 0 ? 'visible' : 'hidden' }}
@@ -155,7 +155,7 @@ export function BottomSheet({ snap, onSnapChange, peek, children, onLiftChange }
           onKeyDown={onKeyDown}
           className="flex h-8 w-full cursor-grab touch-none select-none items-center justify-center active:cursor-grabbing"
         >
-          <span className="h-1 w-10 rounded-full bg-bg4" />
+          <span className="h-1 w-10 rounded-full bg-star-off" />
         </button>
         <div className="px-4 pb-3">{peek}</div>
       </div>

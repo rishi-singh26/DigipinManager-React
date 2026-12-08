@@ -27,30 +27,21 @@ export function StorageNotice() {
 
   return (
     <>
-      <Button variant="text" onClick={() => setOpen(true)}>
-        Storage Notice
+      <Button variant="toolbar" className="text-accent max-[359px]:px-1.5" onClick={() => setOpen(true)}>
+        Storage
       </Button>
       <Modal
         open={open}
         onOpenChange={onOpenChange}
-        title="About your data storage"
+        title="Your data stays on this device"
         footer={
-          <>
-            <ModalClose asChild>
-              <Button variant="secondary">Close</Button>
-            </ModalClose>
-            <ModalClose asChild>
-              <Button variant="primary">Understood</Button>
-            </ModalClose>
-          </>
+          <ModalClose asChild>
+            <Button variant="primary">Done</Button>
+          </ModalClose>
         }
       >
-        <p>Your Digipins are stored locally in your browser. This is generally persistent, but keep in mind:</p>
-        <ul>
-          <li>If you clear your browser data, your saved Digipins will be deleted.</li>
-          <li>The browser or operating system may automatically delete site data if the device is low on storage.</li>
-        </ul>
-        <p>To avoid data loss, we recommend taking a backup regularly using the Export feature.</p>
+        <p>Digipins are saved in your browser. Clearing browser data, or low device storage, can delete them.</p>
+        <p>Export your pinned locations regularly to keep a backup.</p>
       </Modal>
     </>
   )
