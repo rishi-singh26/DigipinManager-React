@@ -27,3 +27,14 @@ The build has two entry points:
 
 Both are plain files in `dist/`, so GitHub Pages serves them with no routing workarounds. Set `BASE_PATH` (see
 `.github/workflows/deploy.yml`) when serving from `<user>.github.io/<repo>/`; the landing page links to the app with a relative `app/`.
+
+## PWA
+`/app/` is installable and opens offline. Configuration is in `vite.config.ts` (`vite-plugin-pwa`).
+
+- Offline: DIGIPIN encoding, decoding and saved pins work. The map and address search need a network and are never cached.
+- Updates: a new version waits until the user taps Reload (or closes every tab of the app). Open apps check hourly and when brought back to the foreground.
+- Install: the menu shows "Install app…" where the browser offers a prompt, and Share menu instructions on iOS.
+- The landing page is deliberately left out of the precache.
+
+The service worker only runs in a build: `npm run build && npm run preview`, then open `/app/`.
+

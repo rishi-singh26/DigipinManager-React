@@ -9,6 +9,7 @@ import {
   type DigipinRecord,
   type ImportSummary,
 } from '@/lib/storage'
+import { requestPersistentStorage } from '@/lib/persist'
 
 export type NewPin = Pick<DigipinRecord, 'id' | 'address' | 'latitude' | 'longitude'>
 
@@ -71,6 +72,7 @@ export function PinsProvider({ children }: { children: ReactNode }) {
       const rec: DigipinRecord = { ...pin, favourite: false, deleted: false, createdAt: now, updatedAt: now }
       await putRecord(rec)
       upsertState(rec)
+      void requestPersistentStorage()
       return 'added'
     },
     [upsertState],
@@ -97,6 +99,7 @@ export function PinsProvider({ children }: { children: ReactNode }) {
       const { records: parsed, skipped } = parseImport(json)
       const merged = await mergeRecords(parsed)
       await reload()
+      void requestPersistentStorage()
       return { ...merged, skipped }
     },
     [reload],

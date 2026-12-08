@@ -7,9 +7,9 @@ import { ToastProvider } from '@/context/toast'
 import { SheetProvider } from '@/context/sheet'
 import { PinsProvider } from '@/context/pins'
 import { SelectionProvider } from '@/context/selection'
-import { registerSW } from 'virtual:pwa-register'
+import { PwaUpdate } from '@/components/pwa-update'
+import '@/lib/install' // listen for the install prompt before React renders
 
-registerSW({ immediate: true })
 // Drop the OpenStreetMap tiles that earlier versions cached.
 globalThis.caches?.delete('osm-tiles').catch(() => {})
 
@@ -21,6 +21,7 @@ createRoot(document.getElementById('root')!).render(
           <PinsProvider>
             <SelectionProvider>
               <App />
+              <PwaUpdate />
             </SelectionProvider>
           </PinsProvider>
         </SheetProvider>
